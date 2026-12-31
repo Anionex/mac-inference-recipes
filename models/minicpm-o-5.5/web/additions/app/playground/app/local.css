@@ -1,0 +1,295 @@
+@font-face { font-family: 'Local Sans'; src: url('../shared/assets/fonts/NotoSansSC-Regular.woff2') format('woff2'); font-weight: 100 500; font-display: swap }
+@font-face { font-family: 'Local Sans'; src: url('../shared/assets/fonts/NotoSansSC-SemiBold.woff2') format('woff2'); font-weight: 501 900; font-display: swap }
+:root {
+  font-family:'Local Sans',sans-serif;
+  --local-bg:#f4f7fa; --local-panel:#fff; --local-flat:#e9eff5; --local-even:#e2eaff;
+  --local-accent:#295bd8; --local-warning:#ae4c13; --local-hint:#57687b; --local-success:#0d765d;
+  --ink:#172338; --text-secondary:var(--local-hint); --line:#dce4ec;
+  --text-regular:#344258; --muted:var(--local-hint); color-scheme:light; background:var(--local-bg);
+}
+:root[data-theme='dark']{
+  --local-bg:#111822; --local-panel:#1b2532; --local-flat:#273446; --local-even:#223d68;
+  --local-accent:#9cbffe; --local-hint:#adbcd1; --local-success:#65d2b8; --local-warning:#ffbe86;
+  --ink:#edf3fe; --text-regular:#d6e0ee; --line:#344359; color-scheme:dark;
+}
+html body, :root .playground-app, :root .sidebar, :root .workspace, :root .experience,
+.desk-workspace .workspace-header.desk-header, :root .workspace.desk-workspace,
+:root .experience:has(.desk-workspace), :root .experience .developer-panel,
+:root .workspace.desk-workspace .workspace-content, :root .mobile-playground .mobile-app-header, :root .mobile-navigation{
+  background:var(--local-bg); color:var(--ink);
+}
+.playground-app, .playground-app :where(button, select, input, textarea, pre, code, time, kbd, .session-info code, .config-json) {
+  font-family:'Local Sans',sans-serif;
+}
+:root .playground-app:not(.mobile-playground)::after{ background:var(--line) }
+:root .desk-workspace .desk-stage:not(.video-full) :is(.stage-left,.stage-side),
+:root .desk-stage .stage-side, :root .archive-workspace .stage-left,
+:root .dialog, :root .call-subtitles:not(.over-video), :root .settings-section,
+:root .developer-apply, :root .source-menu, :root .nav-expand, :root .conversation-record,
+:root .session-cadence-board, :root .session-cadence-detail, :root .session-cadence-overlay>div {
+  background:var(--local-panel); border-color:var(--line); color:var(--ink);
+}
+:root .desk-stage:not(.video-full) .stage-orb h1, :root .desk-stage:not(.video-full) .desk-orb h1,
+:root .dialog h2, :root .help-steps strong, :root .tl-speech, :root .tl-user,
+:root .session-item, :root .settings-section summary, :root .stage-side p:not(.transcript-hint),
+:root .call-subtitles:not(.over-video) .call-subtitles-scroll p:not(.call-subtitles-empty) {
+  color:var(--ink);
+}
+:root .desk-stage:not(.video-full) .stage-orb p, :root .desk-stage:not(.video-full) .desk-orb p,
+:root .session-empty, :root .nav-group-label, :root .nav-group-label .nav-group-text,
+:root .desk-header-button, :root .tl-think, :root .dialog p, :root .transcript-hint,
+:root .call-subtitles-empty, :root .call-subtitles-toggle, :root .session-info dt, :root .session-info dd,
+:root .session-info dd span, :root .icon-button, :root .session-cadence-axis, :root .session-cadence-track strong {
+  color:var(--local-hint);
+}
+:root .nav-toggle, :root .desk-header .lang-switch, :root .desk-stage:not(.video-full) .call-icon,
+:root .record-toggle:not(.on), :root .local-modes, :root .view-switch, :root .side-head,
+:root .unit-card, :root .unit-block, :root .unit-row, :root .source-menu button:hover,
+:root .mobile-playground .mobile-pill {
+  background:var(--local-flat); color:var(--text-regular); border-color:var(--line);
+}
+:root .desk-stage:not(.video-full) .call-button.on .call-icon, :root .session-item.selected,
+:root .session-item:hover, :root .source-menu button.selected, :root .secondary-button:hover,
+:root .icon-button:hover, :root .dialog .icon-button:hover, :root .nav-toggle:hover,
+:root .record-toggle.on, :root .new-session:hover {
+  background:var(--local-even);color:var(--local-accent);border-color:var(--line);
+}
+:root .desk-stage .desk-setup .desk-start-button, :root .developer-apply .primary-button:not(:disabled), :root .dialog .primary-button {
+  background:#315ee9;color:#fff;box-shadow:none;border-radius:12px;border-color:transparent;
+  transform:none;transition:background .16s ease,box-shadow .16s ease;
+}
+:root .desk-stage .desk-setup .desk-start-button:hover:not(:disabled),:root .developer-apply .primary-button:hover:not(:disabled),:root .dialog .primary-button:hover { background:#224aca }
+:root .desk-stage .desk-setup .desk-start-button:active:not(:disabled) { background:#1b3eb3 }
+:root .desk-stage .desk-setup .desk-start-button { min-width:164px; height:48px }
+:root .desk-stage .desk-setup { gap:26px }
+:root .new-session, :root .secondary-button, :root .desk-header .lang-switch button.on,
+:root .local-modes button[aria-pressed=true], :root .view-switch button.on, :root .view-switch button.active,
+:root .desk-stage .call-source, :root .desk-stage .call-card-toggle {
+  background:var(--local-panel);color:var(--local-accent);border-color:var(--line);
+}
+:root .new-session { border-radius:10px; margin-top:20px; font-size:15px }
+:root .new-session svg, :root .desk-header-button.pressed, :root .desk-header-button:hover,
+:root .local-report:hover, :root .text-button:not(:disabled), :root .call-subtitles b { color:var(--local-accent) }
+:root .desk-header .lang-switch button, :root .source-menu button:not(.selected), :root .help-steps p,
+:root .desk-header .lang-switch button:not(.on) { color:var(--text-regular) }
+:root .desk-header .workspace-actions { gap:clamp(10px,1.45vw,24px); align-items:center }
+:root .desk-header-button { white-space:nowrap; min-height:36px }
+:root .session-empty { padding:0; font-size:12px; line-height:1.75 }
+:root .nav-scroll { min-height:60px; flex:1 }
+:root .nav-group-label .nav-group-text { font-size:13px; font-weight:600 }
+:root .main-workspace.desk-workspace:not(.mobile-desk) .call-bar .call-label {
+  display:block; font-size:12px; color:var(--local-hint); white-space:nowrap
+}
+:root .main-workspace.desk-workspace:not(.mobile-desk) .call-bar .on .call-label { color:var(--local-accent);font-weight:600 }
+:root .main-workspace.desk-workspace:not(.mobile-desk) .video-full .call-bar .call-label { color:#fff }
+:root .main-workspace.desk-workspace:not(.mobile-desk) .call-bar { gap:clamp(24px,4vw,66px); align-items:flex-start }
+:root .main-workspace.desk-workspace:not(.mobile-desk) .call-bar .call-button { min-width:52px; gap:7px }
+:root .main-workspace.desk-workspace:not(.mobile-desk) .call-bar .call-source { bottom:23px; right:-3px; width:21px; height:21px }
+:root .desk-stage:not(.video-full) .call-button:not(.on):hover:not(:disabled) .call-icon { background:var(--line);color:var(--ink) }
+:root .desk-stage .call-button.cb-interrupt .call-icon { color:var(--local-warning) }
+:root .desk-stage .call-button:active:not(:disabled) .call-icon { opacity:.65 }
+:root .desk-stage:not(.video-full) .call-button.on:hover:not(:disabled) .call-icon { box-shadow:inset 0 0 0 1px var(--local-accent) }
+:root .desk-stage:not(.video-full) .desk-orb h1 { font-size:21px; font-weight:600 }
+:root .desk-stage:not(.video-full) .desk-orb p { font-size:14px; line-height:1.6 }
+:root .developer-heading,:root .settings-section[open] summary,:root .developer-panel{border-color:var(--line)}
+:root .switch:not(.on) { background:#8293ab }
+:root .switch.on {background:#315ee9}
+:root .switch span { transition:transform .18s ease }
+:root .field :is(input:not([type=range]),select,textarea),:root .section-content textarea {
+  padding:8px; border:1px solid var(--line); border-radius:8px; color:var(--ink);
+  font-family: 'Local Sans',sans-serif; background:var(--local-bg); line-height:1.65;
+}
+:root .field :is(input,select,textarea):focus-visible,:root .playground-app :is(button,summary):focus-visible {
+  outline:2px solid var(--local-accent);outline-offset:2px;
+}
+:root .field input[type=range] { padding:0; accent-color:var(--local-accent); border:none; cursor:pointer }
+:root .field input::file-selector-button {border:0;padding:6px 12px;border-radius:6px;background:var(--local-even);color:var(--local-accent);font:inherit;cursor:pointer}
+:root .field select{appearance:none;cursor:pointer}
+@supports (appearance:base-select) {
+  :root .field select,::picker(select) {appearance:base-select}
+  ::picker(select){padding:4px; background:var(--local-panel);border:1px solid var(--line);border-radius:10px;
+    box-shadow:0 12px 24px #0e1b2e22;color:var(--ink);font:13px 'Local Sans';}
+  .field option{padding:8px 10px;border-radius:6px;font:inherit;overflow-wrap:anywhere}
+  .field option:checked{background:var(--local-even);color:var(--local-accent)}
+  .field option:hover{background:var(--local-flat)}
+  .field select::picker-icon{color:var(--local-hint)}
+}
+:root .section-content .toggle-row { margin-bottom:6px }
+:root .section-content .field-hint + :is(.toggle-row,.field) { margin-top:14px }
+:root .section-content .field-hint { margin-top:4px }
+:root .local-numbers { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px }
+:root .local-numbers .field {margin-bottom:6px; min-width:0}
+:root .local-modes {display:flex; gap:4px; border-radius:8px; padding:3px;margin-bottom:10px}
+:root .local-modes button {flex:1;height:32px; border-radius:6px;font-size:13px}
+:root .local-modes button:not(:disabled):hover {color:var(--local-accent)}
+.local-monitor {flex:none; padding:14px 0 22px; font-variant-numeric:tabular-nums}
+.local-monitor p {font-size:12px; color:var(--local-hint);line-height:1.65}
+.local-report,.local-description {display:flex;gap:7px;align-items:center;width:100%;font-size:13px;padding:4px 0;color:var(--ink)}
+.local-report {min-height:34px}
+.local-report b {font-weight:600}
+.local-state {margin-left:auto; color:var(--local-success); display:inline-flex; gap:6px; align-items:center; font-size:12px}
+.local-state.off{color:var(--local-warning)}
+.local-state.loading{color:var(--local-hint)}
+.local-state i {width:7px;height:7px;border-radius:50%;background:currentColor}
+.local-rows {display:grid; grid-template-columns:1fr 1fr; gap:11px 12px; margin:12px 0 0;}
+.local-rows dt,.local-rows small {color:var(--local-hint);font-size:12px}
+.local-rows dd {margin:3px 0 0; font-weight:600; color:var(--ink);font-size:16px}
+.local-rows dd small {font-weight:400;margin-left:4px}
+.local-spark {display:block; width:100%;color:var(--local-hint)}
+.local-detail .local-spark {margin:8px 0}
+.local-detail .local-rows {margin:16px 0}
+.local-detail .local-rows dd {font-size:17px}
+.local-detail .local-description {font-weight:600}
+.collapsed .local-monitor {padding:0 0 72px}
+.collapsed .local-report {justify-content:center}
+:root .dialog {max-height:85dvh;overflow:auto}
+:root .local-monitor .dialog {width:min(460px,calc(100vw - 32px))}
+:root .local-monitor .dialog p {font-size:12px}
+:root .local-monitor .dialog-scrim {z-index:200}
+:root .local-monitor .dialog {text-align:left}
+:root .settings-section[open] .section-content,:root .local-numbers,:root .source-menu {animation:local-in .18s ease both}
+@keyframes local-in{from{opacity:0}to{opacity:1}}
+:root[data-theme=dark] .brand { position:relative }
+:root[data-theme=dark] .brand-logo { filter:brightness(0) invert(.93); clip-path:inset(0 0 0 31px) }
+:root[data-theme=dark] .brand-mark { display:block; position:absolute; left:3px; top:0; height:30px; width:30px }
+:root[data-theme=dark] .mobile-brand img { filter:invert(1) hue-rotate(180deg) }
+:root[data-theme=dark] .mobile-header-actions .lang-switch {background:var(--local-flat);border-color:var(--line)}
+:root[data-theme=dark] .mobile-header-actions .lang-switch button {color:var(--text-regular)}
+:root[data-theme=dark] .mobile-header-actions .lang-switch button.on {background:var(--local-panel);color:var(--local-accent)}
+:root[data-theme=dark] :is(.desk-stage:not(.video-full),.call-orb) .state-orb {filter:saturate(.94) brightness(.94);border-radius:50%}
+:root[data-theme=dark] .developer-apply .primary-button:disabled{background:var(--local-flat);color:var(--local-hint)}
+:root[data-theme=dark] :is(.session-info code,.field textarea,.config-json,.unit-view,.unit-list,.unit-detail,.tl-think,.prompt-mode,.tl-tool,.call-subtitles .call-subtitles-scroll,.transcript) {background:var(--local-panel);color:var(--text-regular);border-color:var(--line)}
+:root[data-theme=dark] :is(.tl-think-tag,.prompt-mode.on,.tl-tool.open,.dialog .secondary-button,.call-subtitles .call-subtitles-toggle) {background:var(--local-even);color:var(--local-accent)}
+:root .desk-stage.video-full .capture-resolution {top:20px;right:138px;padding:6px 10px}
+:root .desk-stage.video-full .screen-audio-controls {
+  position:absolute;top:68px;left:20px;display:flex;align-items:center;
+  max-width:calc(100% - 40px);padding:6px 10px;border-radius:8px;
+  color:white;background:#0e182cbf;z-index:4;pointer-events:auto;
+}
+:root .desk-stage.video-full .screen-audio-controls label {cursor:pointer}
+:root .desk-stage.video-full .screen-audio-controls input {margin:0;accent-color:#71cede}
+:root .desk-stage.video-full .call-button.cb-interrupt .call-icon {background:#2d3648d9;color:#ffd58c}
+:root .desk-stage.video-full .call-subtitles.over-video {background:#131e2ee8;border-color:#ffffff36}
+:root .desk-stage.video-full .call-subtitles.over-video :is(.call-subtitles-scroll,p,span,b,button) {background:transparent;color:#fff}
+:root .main-workspace.desk-workspace .desk-header .session-cadence-board.compact {
+  flex:0 0 240px;width:240px; display:flex;flex-direction:column;border-color:var(--line);
+}
+:root .session-cadence-board.compact .session-cadence-counts {display:block;color:var(--local-hint)}
+:root .session-cadence-board.compact .session-cadence-plot {min-width:100%;width:auto!important}
+:root .session-cadence-board.compact .session-cadence-track strong {width:62px;font-size:9px;background:var(--local-panel)}
+:root .session-cadence-board.compact .session-cadence-header strong {font-size:11px}
+:root .session-cadence-board.compact .session-cadence-mark {width:2px}
+:root .session-cadence-header strong, :root .session-cadence-modal-header strong {color:var(--ink)}
+:root .session-cadence-close,:root .session-cadence-expand {color:var(--local-accent);border-color:var(--line);background:var(--local-flat)}
+:root .session-cadence-expand:not(:disabled):hover, :root .session-cadence-close:hover {background:var(--local-even)}
+:root .session-cadence-plot {background:var(--local-panel)}
+:root .session-cadence-modal,:root .session-cadence-track strong {background:var(--local-panel);border-color:var(--line)}
+:root .session-cadence-plot,:root .session-cadence-modal-header,:root .session-cadence-axis {border-color:var(--line)}
+:root .session-cadence-track .session-cadence-lane:after {background:var(--line)}
+:root .session-cadence-plot .session-cadence-track {color:var(--local-hint)}
+:root .tl-tool .tl-tool-chip {background:var(--local-flat);color:var(--text-regular)}
+:root .tl-tool .tl-tool-icon {color:var(--local-accent)}
+:root .tl-tool.done .tl-tool-state {color:var(--local-success)}
+:root .tl-tool.error :is(.tl-tool-chip,.tl-tool-error,.tl-tool-icon,.tl-tool-state) {color:var(--local-warning)}
+:root .tl-tool button.tl-tool-chip:hover {background:var(--local-even)}
+:root[data-theme=dark] [data-demo=uicard] .uc-root .card:not(.card-weather) {
+  --ink:#f6f9ff;--text:#c4d4ea;--tone-fg:#b6d0fc;border-color:#405370;
+  background:linear-gradient(145deg,#27384e,#213149);box-shadow:none;
+}
+:root[data-theme=dark] [data-demo=uicard] .uc-root .hint-icon {background:#435d7c66;border-color:#637e9a;box-shadow:none}
+:root[data-theme=dark] [data-demo=uicard] .uc-root .card::before {border-color:#7793b244;box-shadow:none}
+:root[data-theme=dark] .call-subtitles:not(.over-video) .call-subtitles-scroll b {color:var(--local-accent)}
+@media(max-width:1270px) {
+  :root .main-workspace.desk-workspace .desk-header .session-cadence-board.compact {width:auto;flex:0 0 auto}
+  :root .session-cadence-board.compact :is(.session-cadence-scroll,.session-cadence-empty,.session-cadence-counts){display:none}
+}
+@media(max-height:700px) {
+  .local-monitor>.local-spark {display:none}
+  :root .desk-stage .desk-setup {gap:14px}
+}
+@media(max-width:1040px) {
+  :root .desk-header .workspace-actions{gap:12px}
+  :root .desk-header-button span{display:none}
+  :root .desk-header-button {padding:6px 8px}
+  :root .main-workspace.desk-workspace:not(.mobile-desk) .call-bar {gap:18px}
+}
+@media(max-width:600px) {
+  .local-theme span{display:none}
+  :root .local-theme{padding:6px}
+  .local-monitor {padding-bottom:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  :root *, :root *::before,:root *::after{transition-duration:0s!important;animation-duration:0s!important;scroll-behavior:auto!important}
+  :root .state-orb {content:url('../shared/assets/figma-orb.png')}
+}
+:root .sidebar .local-turn-launch {margin-top:8px;background:transparent;border-color:transparent;color:var(--text-regular)}
+:root .sidebar .local-turn-launch svg {color:var(--text-regular)}
+:root .sidebar .local-turn-launch:hover:not(:disabled){background:var(--local-flat);color:var(--local-accent)}
+:root .sidebar .local-turn-launch:disabled {opacity:.54;cursor:not-allowed}
+:root .dialog:has(.local-turn) {width:min(680px,calc(100vw - 30px));box-shadow:0 18px 80px #0e172a25}
+:root .local-turn {display:flex;align-items:stretch;flex-direction:column;gap:14px;font-size:14px}
+:root .local-turn>p {margin:0;color:var(--local-hint);font-size:13px;line-height:1.65}
+:root .local-turn .turn-error {color:var(--local-warning)}
+:root .turn-editor {border:1px solid var(--line);border-radius:14px;padding:14px}
+:root .turn-editor:focus-within {border-color:var(--local-accent)}
+:root .turn-editor textarea {border:none;outline:none;background:none;color:var(--ink);display:block;line-height:1.75;resize:vertical;width:100%;min-height:64px;max-height:36vh;font-size:15px}
+:root .turn-editor textarea::placeholder {color:var(--local-hint)}
+:root .turn-actions,:root .turn-measure,:root .turn-add,:root .turn-picture,:root .turn-reset,:root .turn-limit {display:flex;gap:7px;align-items:center}
+:root .turn-actions {margin-top:10px;gap:16px;flex-wrap:wrap;color:var(--text-regular);font-size:13px}
+:root .turn-actions .toggle-row {margin:0;gap:8px}
+:root .turn-actions .toggle-row label {font-size:13px}
+:root .turn-limit input {background:var(--local-bg);border:1px solid var(--line);color:var(--ink);border-radius:7px;padding:5px 7px;width:79px;font-size:13px}
+:root .turn-actions :is(.secondary-button,.primary-button) {margin-left:auto;height:36px;border-radius:9px;font-size:14px;min-height:36px}
+:root .turn-actions button:disabled {opacity:.55}
+:root .turn-picture {margin-bottom:12px;padding:6px 8px;background:var(--local-flat);border-radius:10px;width:fit-content;max-width:100%}
+:root .turn-picture img,:root .turn-question img {height:54px;max-width:112px;object-fit:contain;border-radius:7px}
+:root .turn-picture span {font-size:13px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+:root .turn-picture small {display:block;font-size:12px;color:var(--local-hint)}
+:root .turn-reply {max-height:42vh;overflow:auto;padding:4px 5px 4px 0}
+:root .turn-question,:root .turn-answer,:root .turn-thought div {white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8}
+:root .turn-question {display:flex;gap:10px;align-items:center;width:fit-content;max-width:88%;margin-left:auto;padding:8px 14px;border-radius:12px;background:var(--local-even);color:var(--ink)}
+:root .turn-thought {margin:12px 0;padding:7px 12px;color:var(--local-hint);border-left:2px solid var(--line);font-size:13px}
+:root .turn-thought summary {cursor:pointer;list-style:revert}
+:root .turn-thought div {margin-top:10px}
+:root .turn-answer {margin:12px 0;color:var(--ink);font-size:15px}
+:root .turn-measure {font-size:12px;gap:12px;color:var(--local-hint);flex-wrap:wrap}
+:root .turn-measure button {margin-left:auto;display:flex;align-items:center;gap:4px;font-size:12px}
+:root .turn-measure button+button {margin-left:0}
+:root .turn-editor textarea:focus {box-shadow:none}
+:root .turn-reset {font-size:12px;color:var(--local-hint);align-self:flex-start}
+:root :is(.turn-reset,.turn-add):hover:not(:disabled) {color:var(--local-accent)}
+@media(max-width:560px){
+ :root .dialog:has(.local-turn){padding:19px 16px}
+ :root .turn-actions {gap:12px}
+ :root .turn-limit {order:3}
+ :root .turn-actions :is(.secondary-button,.primary-button) {order:4}
+}
+
+/* Source-space screen reading, independent of the stage's cover/contain ratio. */
+.stage-video .video-panel:has(.screen-focus) > video {object-fit:contain}
+.screen-focus {position:absolute;top:68px;right:20px;display:flex;gap:6px;z-index:5;pointer-events:auto}
+.screen-focus button,.screen-picker button {
+ display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:8px;
+ font:600 13px 'Local Sans',sans-serif;cursor:pointer;background:#0e182ce8;color:white;
+ transition:background-color .15s
+}
+.screen-focus button:hover {background:#263f61}
+.screen-focus button+button {background:#dcf6ef;color:#13483d}
+.screen-picker {margin:auto;width:fit-content;max-width:96vw;padding:16px;border:none;border-radius:14px;
+ background:var(--local-panel);color:var(--ink);pointer-events:auto;font:500 14px 'Local Sans',sans-serif}
+.screen-picker::backdrop {background:#050e1ec4}
+.picker-map {position:relative;max-width:100%;margin:12px auto;overflow:hidden;touch-action:none;cursor:crosshair;user-select:none}
+.video-panel .picker-map video {display:block;width:100%;height:100%;min-height:0;object-fit:fill;pointer-events:none}
+.picker-map span {position:absolute;pointer-events:none;outline:2px solid #7ef3d9;box-shadow:0 0 0 500vmax #061326ab}
+.screen-picker footer {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.screen-picker footer span {margin-right:auto;font-size:13px;color:var(--local-hint)}
+.screen-picker button {background:var(--local-flat);color:var(--ink)}
+.screen-picker button:last-child {background:#2354c5;color:white}
+.screen-picker button:disabled {opacity:.45;cursor:not-allowed}
+.screen-picker button:hover:not(:disabled) {filter:brightness(.92)}
+.screen-picker :focus-visible,.screen-focus :focus-visible {outline:3px solid var(--local-accent);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.screen-focus button,.screen-picker button {transition:none}}
+.call-events {font-size:13px;color:var(--ink);margin:10px 0}
+.call-events summary {cursor:pointer}
+.local-detail .call-events p {margin:4px 0;font-variant-numeric:tabular-nums}
+.screen-boundary {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}

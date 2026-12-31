@@ -1,0 +1,101 @@
+{
+  "calibration": [
+    {
+      "id": "train-dialog",
+      "keep": 96,
+      "text": "<|im_start|>user\n我现在从厨房回到客厅，手上还有一袋冰冻食品，应该先做什么？<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n先把冷冻食品放进冰箱冷冻室，其他东西可以稍后整理。<|im_end|>\n<|im_start|>user\n我还想做点晚饭，有豆腐、青椒和米饭。用一句话建议一道菜。<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n可以把青椒切块，和煎过的豆腐一起翻炒，配上米饭。<|im_end|>\n<|im_start|>user\n等一下，换个话题。请帮我把明天的三项计划分到上午、下午和晚上。<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n好的，请告诉我三件事，还有它们各自的时间要求。<|im_end|>\n<|im_start|>user\n上午写周报，下午开组会，晚上散步。我改主意了，把散步换成读书。<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n安排好了，上午写周报，下午开组会，晚上读书。<|im_end|>\n"
+    },
+    {
+      "id": "train-tools",
+      "keep": 96,
+      "text": "<|im_start|>user\n调用工具求 23 乘 17，参数名为 x、y，函数名为 product。<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n<tool_call>\n<function=product>\n<parameter=x>\n23\n</parameter>\n<parameter=y>\n17\n</parameter>\n</function>\n</tool_call><|im_end|>\n<|im_start|>user\n只返回 JSON，把红、蓝、黄三张票的数量分别记为 3、5、4。<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n{\"红\":3,\"蓝\":5,\"黄\":4}<|im_end|>\n<|im_start|>user\nExplain how a package can move through a sorting center in two sentences.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\nFirst, the scanner reads a label and identifies the destination. Then the conveyor routes the package to the correct loading bay.<|im_end|>\n<|im_start|>user\n用 Python 用一行代码把列表 xs 的每个元素平方。<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n[x ** 2 for x in xs]<|im_end|>\n"
+    },
+    {
+      "id": "audit-dialog",
+      "keep": 64,
+      "text": "<|im_start|>user\n我先口述位置给你，桌上左边是一支笔，中间是一本书，右边是一杯水。书在哪两个物体之间？<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n书在笔和水杯之间。<|im_end|>\n<|im_start|>user\nTranslate '山那边的灯亮了' into English.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\nThe lights on the other side of the mountain came on.<|im_end|>\n<|im_start|>user\n帮我计算一场 42 分钟的讲座如果 14 点 07 分开始，应该在什么时候结束？<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n14 点 49 分。<|im_end|>\n<|im_start|>user\n想把洗过的杯子倒扣起来，应该让杯口向哪里？<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n杯口朝下。<|im_end|>\n"
+    }
+  ],
+  "holdout": [
+    {
+      "id": "zh-object",
+      "prompt": "<|im_start|>user\n把“橙、梨、兔、桃”中唯一的动物单独写出来，不加标点。<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+      "answer": "兔"
+    },
+    {
+      "id": "zh-add",
+      "prompt": "<|im_start|>user\n请心算 86 加 57 等于多少？答案只写阿拉伯数字。<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+      "answer": "143"
+    },
+    {
+      "id": "zh-time",
+      "prompt": "<|im_start|>user\n09:26 过 18 分钟是几点？只输出 HH:MM。<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+      "answer": "09:44"
+    },
+    {
+      "id": "zh-follow",
+      "prompt": "<|im_start|>user\n将以下文字原样输出一次，保留标点且不要引号。海边有一座白塔。<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+      "answer": "海边有一座白塔。"
+    },
+    {
+      "id": "zh-partition",
+      "prompt": "<|im_start|>user\n将 35 枚棋子平均分成 5 堆，每堆多少枚？只写数字。<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+      "answer": "7"
+    },
+    {
+      "id": "zh-context",
+      "prompt": "<|im_start|>user\n小鹿说雨伞是绿色，随后纠正说其实是紫色。只写雨伞的最终颜色。<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+      "answer": "紫色"
+    },
+    {
+      "id": "en-instruction",
+      "prompt": "<|im_start|>user\nWrite the English word for 40, lowercase, without punctuation.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+      "answer": "forty"
+    },
+    {
+      "id": "en-logic",
+      "prompt": "<|im_start|>user\nIs 29 a prime number? Reply with just yes or no in lowercase.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+      "answer": "yes"
+    },
+    {
+      "id": "en-copy",
+      "prompt": "<|im_start|>user\nRepeat exactly, no quotation marks: Light travels in waves.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+      "answer": "Light travels in waves."
+    },
+    {
+      "id": "json-zh",
+      "prompt": "<|im_start|>user\n只输出紧凑的 JSON 对象，键依次为 kind 和 count，值为 apple 和整数 6。<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+      "answer": "{\"kind\":\"apple\",\"count\":6}"
+    },
+    {
+      "id": "json-en",
+      "prompt": "<|im_start|>user\nReturn only a compact JSON array with 2, 4, 6 in descending order.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+      "answer": "[6,4,2]"
+    },
+    {
+      "id": "tool-date",
+      "prompt": "<|im_start|>user\n请调用 lookup_day 工具，参数 date 为 2027-01-03。请直接返回 XML 格式的函数调用。<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+      "answer": "<tool_call>\n<function=lookup_day>\n<parameter=date>\n2027-01-03\n</parameter>\n</function>\n</tool_call>"
+    },
+    {
+      "id": "tool-convert",
+      "prompt": "<|im_start|>user\n调用 convert_distance，参数 km 是整数 12。仅输出 XML 格式的函数调用。<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+      "answer": "<tool_call>\n<function=convert_distance>\n<parameter=km>\n12\n</parameter>\n</function>\n</tool_call>"
+    },
+    {
+      "id": "zh-sorting",
+      "prompt": "<|im_start|>user\n比较 0.18 和 0.81，哪一个更大？只写该小数。<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+      "answer": "0.81"
+    },
+    {
+      "id": "en-code",
+      "prompt": "<|im_start|>user\nOutput just the Python expression to obtain the last item of a list named items.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+      "answer": "items[-1]"
+    },
+    {
+      "id": "zh-reason",
+      "prompt": "<|im_start|>user\n若所有甲都是乙，所有乙都是丙，甲一定是丙吗？只回答是或否。<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+      "answer": "是"
+    }
+  ]
+}

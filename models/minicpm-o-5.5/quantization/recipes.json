@@ -1,0 +1,4795 @@
+{
+  "protect": {
+    "blk.32.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": false,
+      "expert": null
+    }
+  },
+  "reduce": {
+    "blk.38.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": false,
+      "expert": null
+    }
+  },
+  "balanced": {
+    "blk.0.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.2.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.7.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.8.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.10.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.11.attn_v.weight": {
+      "type": "Q6_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.11.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.13.ffn_up_shexp.weight": {
+      "type": "Q6_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.15.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.17.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.19.attn_v.weight": {
+      "type": "Q4_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.23.attn_v.weight": {
+      "type": "Q6_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.27.attn_v.weight": {
+      "type": "Q6_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.27.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.28.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.29.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.31.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.32.ffn_up_shexp.weight": {
+      "type": "Q6_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.32.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.33.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.34.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.35.attn_v.weight": {
+      "type": "Q4_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.35.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.37.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.38.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.39.attn_v.weight": {
+      "type": "Q4_K",
+      "importance": false,
+      "expert": null
+    }
+  },
+  "inverse": {
+    "blk.1.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.3.attn_v.weight": {
+      "type": "Q4_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.3.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.4.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.6.ffn_gate_shexp.weight": {
+      "type": "Q6_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.7.attn_v.weight": {
+      "type": "Q4_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.13.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.14.ffn_gate_shexp.weight": {
+      "type": "Q6_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.16.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.19.attn_k.weight": {
+      "type": "Q6_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.19.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.22.ffn_gate_shexp.weight": {
+      "type": "Q6_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.22.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.25.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.26.ffn_gate_shexp.weight": {
+      "type": "Q6_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.27.attn_k.weight": {
+      "type": "Q6_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.31.attn_v.weight": {
+      "type": "Q4_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.33.ffn_gate_shexp.weight": {
+      "type": "Q6_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.34.ffn_gate_shexp.weight": {
+      "type": "Q6_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.35.attn_k.weight": {
+      "type": "Q6_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.35.ffn_gate_shexp.weight": {
+      "type": "Q6_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.36.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.38.ffn_gate_shexp.weight": {
+      "type": "Q6_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.38.ffn_up_shexp.weight": {
+      "type": "Q6_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.39.ffn_gate_shexp.weight": {
+      "type": "Q6_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.39.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": false,
+      "expert": null
+    }
+  },
+  "weighted": {
+    "blk.0.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.0.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.0.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.0.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.0.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 99
+    },
+    "blk.0.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 99
+    },
+    "blk.0.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 99
+    },
+    "blk.1.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.1.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.1.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.1.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.1.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.1.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 112
+    },
+    "blk.1.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 112
+    },
+    "blk.1.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 112
+    },
+    "blk.2.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.2.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.2.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.2.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.2.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.2.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 158
+    },
+    "blk.2.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 158
+    },
+    "blk.2.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 158
+    },
+    "blk.3.attn_k.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.3.attn_v.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.3.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.3.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.3.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 69
+    },
+    "blk.3.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 69
+    },
+    "blk.3.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 69
+    },
+    "blk.4.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.4.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.4.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.4.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.4.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.4.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 154
+    },
+    "blk.4.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 154
+    },
+    "blk.4.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 154
+    },
+    "blk.5.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.5.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.5.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.5.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.5.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.5.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 205
+    },
+    "blk.5.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 205
+    },
+    "blk.5.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 205
+    },
+    "blk.6.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.6.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.6.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.6.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.6.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.6.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 251
+    },
+    "blk.6.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 251
+    },
+    "blk.6.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 251
+    },
+    "blk.7.attn_k.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.7.attn_v.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.7.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.7.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.7.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.7.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 36
+    },
+    "blk.7.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 36
+    },
+    "blk.7.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 36
+    },
+    "blk.8.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.8.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.8.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.8.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.8.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 224
+    },
+    "blk.8.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 224
+    },
+    "blk.8.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 224
+    },
+    "blk.9.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.9.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.9.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.9.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.9.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.9.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 95
+    },
+    "blk.9.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 95
+    },
+    "blk.9.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 95
+    },
+    "blk.10.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.10.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.10.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.10.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.10.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.10.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 124
+    },
+    "blk.10.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 124
+    },
+    "blk.10.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 124
+    },
+    "blk.11.attn_k.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.11.attn_v.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.11.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.11.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.11.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.11.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 160
+    },
+    "blk.11.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 160
+    },
+    "blk.11.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 160
+    },
+    "blk.12.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.12.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.12.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.12.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.12.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.12.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 65
+    },
+    "blk.12.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 65
+    },
+    "blk.12.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 65
+    },
+    "blk.13.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.13.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.13.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.13.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.13.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 47
+    },
+    "blk.13.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 47
+    },
+    "blk.13.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 47
+    },
+    "blk.14.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.14.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.14.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.14.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.14.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 54
+    },
+    "blk.14.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 54
+    },
+    "blk.14.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 54
+    },
+    "blk.15.attn_k.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.15.attn_v.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.15.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.15.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.15.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 148
+    },
+    "blk.15.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 148
+    },
+    "blk.15.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 148
+    },
+    "blk.16.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.16.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.16.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.16.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.16.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 233
+    },
+    "blk.16.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 233
+    },
+    "blk.16.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 233
+    },
+    "blk.17.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.17.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.17.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.17.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.17.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.17.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 64
+    },
+    "blk.17.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 64
+    },
+    "blk.17.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 64
+    },
+    "blk.18.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.18.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.18.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.18.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.18.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 13
+    },
+    "blk.18.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 13
+    },
+    "blk.18.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 13
+    },
+    "blk.19.attn_k.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.19.attn_v.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.19.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.19.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.19.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 35
+    },
+    "blk.19.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 35
+    },
+    "blk.19.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 35
+    },
+    "blk.20.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.20.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.20.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.20.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.20.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.20.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 186
+    },
+    "blk.20.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 186
+    },
+    "blk.20.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 186
+    },
+    "blk.21.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.21.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.21.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.21.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.21.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.21.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 95
+    },
+    "blk.21.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 95
+    },
+    "blk.21.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 95
+    },
+    "blk.22.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.22.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.22.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.22.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.22.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.22.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 124
+    },
+    "blk.22.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 124
+    },
+    "blk.22.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 124
+    },
+    "blk.23.attn_k.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.23.attn_v.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.23.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.23.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.23.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.23.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 128
+    },
+    "blk.23.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 128
+    },
+    "blk.23.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 128
+    },
+    "blk.24.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.24.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.24.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.24.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.24.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.24.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 1
+    },
+    "blk.24.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 1
+    },
+    "blk.24.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 1
+    },
+    "blk.25.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.25.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.25.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.25.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.25.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.25.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 47
+    },
+    "blk.25.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 47
+    },
+    "blk.25.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 47
+    },
+    "blk.26.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.26.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.26.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.26.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.26.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 160
+    },
+    "blk.26.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 160
+    },
+    "blk.26.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 160
+    },
+    "blk.27.attn_k.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.27.attn_v.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.27.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.27.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.27.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.27.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 87
+    },
+    "blk.27.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 87
+    },
+    "blk.27.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 87
+    },
+    "blk.28.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.28.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.28.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.28.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.28.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 130
+    },
+    "blk.28.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 130
+    },
+    "blk.28.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 130
+    },
+    "blk.29.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.29.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.29.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.29.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.29.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.29.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 64
+    },
+    "blk.29.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 64
+    },
+    "blk.29.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 64
+    },
+    "blk.30.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.30.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.30.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.30.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.30.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.30.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 134
+    },
+    "blk.30.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 134
+    },
+    "blk.30.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 134
+    },
+    "blk.31.attn_k.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.31.attn_v.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.31.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.31.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.31.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.31.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 35
+    },
+    "blk.31.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 35
+    },
+    "blk.31.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 35
+    },
+    "blk.32.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.32.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.32.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.32.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.32.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.32.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 106
+    },
+    "blk.32.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 106
+    },
+    "blk.32.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 106
+    },
+    "blk.33.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.33.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.33.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.33.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.33.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.33.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 127
+    },
+    "blk.33.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 127
+    },
+    "blk.33.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 127
+    },
+    "blk.34.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.34.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.34.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.34.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.34.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.34.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 235
+    },
+    "blk.34.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 235
+    },
+    "blk.35.attn_k.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.35.attn_v.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.35.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.35.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.35.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.36.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.36.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.36.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.36.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.37.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.37.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.37.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.37.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.37.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 218
+    },
+    "blk.37.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 218
+    },
+    "blk.37.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 218
+    },
+    "blk.38.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.38.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.38.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.38.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.38.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.38.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 209
+    },
+    "blk.38.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 209
+    },
+    "blk.38.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 209
+    },
+    "blk.39.attn_k.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.39.attn_v.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.39.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.39.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.39.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.39.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 227
+    },
+    "blk.39.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 227
+    },
+    "blk.39.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 227
+    }
+  },
+  "mixed": {
+    "blk.0.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.0.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.0.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.0.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.0.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 99
+    },
+    "blk.0.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 99
+    },
+    "blk.0.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 99
+    },
+    "blk.1.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.1.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.1.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.1.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.1.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.1.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 112
+    },
+    "blk.1.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 112
+    },
+    "blk.1.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 112
+    },
+    "blk.2.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.2.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.2.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.2.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.2.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.2.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 158
+    },
+    "blk.2.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 158
+    },
+    "blk.2.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 158
+    },
+    "blk.3.attn_k.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.3.attn_v.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.3.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.3.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.3.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 69
+    },
+    "blk.3.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 69
+    },
+    "blk.3.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 69
+    },
+    "blk.4.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.4.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.4.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.4.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.4.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.4.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 154
+    },
+    "blk.4.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 154
+    },
+    "blk.4.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 154
+    },
+    "blk.5.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.5.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.5.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.5.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.5.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.5.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 205
+    },
+    "blk.5.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 205
+    },
+    "blk.5.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 205
+    },
+    "blk.6.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.6.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.6.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.6.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.6.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.6.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 251
+    },
+    "blk.6.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 251
+    },
+    "blk.6.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 251
+    },
+    "blk.7.attn_k.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.7.attn_v.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.7.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.7.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.7.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.7.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 36
+    },
+    "blk.7.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 36
+    },
+    "blk.7.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 36
+    },
+    "blk.8.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.8.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.8.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.8.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.8.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 224
+    },
+    "blk.8.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 224
+    },
+    "blk.8.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 224
+    },
+    "blk.9.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.9.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.9.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.9.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.9.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.9.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 95
+    },
+    "blk.9.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 95
+    },
+    "blk.9.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 95
+    },
+    "blk.10.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.10.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.10.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.10.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.10.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.10.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 124
+    },
+    "blk.10.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 124
+    },
+    "blk.10.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 124
+    },
+    "blk.11.attn_k.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.11.attn_v.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.11.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.11.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.11.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.11.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 160
+    },
+    "blk.11.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 160
+    },
+    "blk.11.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 160
+    },
+    "blk.12.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.12.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.12.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.12.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.12.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.12.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 65
+    },
+    "blk.12.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 65
+    },
+    "blk.12.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 65
+    },
+    "blk.13.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.13.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.13.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.13.ffn_up_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.13.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.13.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 47
+    },
+    "blk.13.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 47
+    },
+    "blk.13.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 47
+    },
+    "blk.14.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.14.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.14.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.14.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.14.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 54
+    },
+    "blk.14.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 54
+    },
+    "blk.14.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 54
+    },
+    "blk.15.attn_k.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.15.attn_v.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.15.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.15.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.15.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 148
+    },
+    "blk.15.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 148
+    },
+    "blk.15.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 148
+    },
+    "blk.16.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.16.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.16.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.16.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.16.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 233
+    },
+    "blk.16.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 233
+    },
+    "blk.16.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 233
+    },
+    "blk.17.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.17.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.17.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.17.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.17.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.17.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 64
+    },
+    "blk.17.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 64
+    },
+    "blk.17.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 64
+    },
+    "blk.18.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.18.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.18.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.18.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.18.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 13
+    },
+    "blk.18.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 13
+    },
+    "blk.18.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 13
+    },
+    "blk.19.attn_k.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.19.attn_v.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.19.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.19.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.19.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 35
+    },
+    "blk.19.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 35
+    },
+    "blk.19.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 35
+    },
+    "blk.20.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.20.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.20.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.20.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.20.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.20.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 186
+    },
+    "blk.20.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 186
+    },
+    "blk.20.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 186
+    },
+    "blk.21.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.21.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.21.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.21.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.21.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.21.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 95
+    },
+    "blk.21.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 95
+    },
+    "blk.21.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 95
+    },
+    "blk.22.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.22.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.22.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.22.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.22.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.22.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 124
+    },
+    "blk.22.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 124
+    },
+    "blk.22.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 124
+    },
+    "blk.23.attn_k.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.23.attn_v.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.23.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.23.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.23.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.23.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 128
+    },
+    "blk.23.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 128
+    },
+    "blk.23.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 128
+    },
+    "blk.24.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.24.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.24.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.24.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.24.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.24.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 1
+    },
+    "blk.24.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 1
+    },
+    "blk.24.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 1
+    },
+    "blk.25.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.25.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.25.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.25.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.25.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.25.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 47
+    },
+    "blk.25.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 47
+    },
+    "blk.25.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 47
+    },
+    "blk.26.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.26.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.26.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.26.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.26.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 160
+    },
+    "blk.26.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 160
+    },
+    "blk.26.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 160
+    },
+    "blk.27.attn_k.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.27.attn_v.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.27.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.27.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.27.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.27.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 87
+    },
+    "blk.27.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 87
+    },
+    "blk.27.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 87
+    },
+    "blk.28.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.28.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.28.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.28.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.28.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 130
+    },
+    "blk.28.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 130
+    },
+    "blk.28.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 130
+    },
+    "blk.29.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.29.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.29.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.29.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.29.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.29.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 64
+    },
+    "blk.29.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 64
+    },
+    "blk.29.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 64
+    },
+    "blk.30.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.30.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.30.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.30.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.30.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.30.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 134
+    },
+    "blk.30.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 134
+    },
+    "blk.30.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 134
+    },
+    "blk.31.attn_k.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.31.attn_v.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.31.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.31.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.31.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.31.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 35
+    },
+    "blk.31.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 35
+    },
+    "blk.31.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 35
+    },
+    "blk.32.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.32.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.32.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.32.ffn_up_shexp.weight": {
+      "type": "Q6_K",
+      "importance": false,
+      "expert": null
+    },
+    "blk.32.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.32.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 106
+    },
+    "blk.32.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 106
+    },
+    "blk.32.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 106
+    },
+    "blk.33.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.33.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.33.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.33.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.33.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.33.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 127
+    },
+    "blk.33.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 127
+    },
+    "blk.33.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 127
+    },
+    "blk.34.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.34.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.34.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.34.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.34.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.34.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 235
+    },
+    "blk.34.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 235
+    },
+    "blk.35.attn_k.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.35.attn_v.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.35.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.35.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.35.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.36.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.36.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.36.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.36.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.37.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.37.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.37.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.37.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.37.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 218
+    },
+    "blk.37.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 218
+    },
+    "blk.37.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 218
+    },
+    "blk.38.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.38.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.38.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.38.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.38.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.38.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 209
+    },
+    "blk.38.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 209
+    },
+    "blk.38.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 209
+    },
+    "blk.39.attn_k.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.39.attn_v.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.39.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.39.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.39.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.39.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 227
+    },
+    "blk.39.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 227
+    },
+    "blk.39.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 227
+    }
+  },
+  "hot": {
+    "blk.0.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 99
+    },
+    "blk.0.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 99
+    },
+    "blk.0.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 99
+    },
+    "blk.1.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 112
+    },
+    "blk.1.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 112
+    },
+    "blk.1.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 112
+    },
+    "blk.2.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 158
+    },
+    "blk.2.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 158
+    },
+    "blk.2.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 158
+    },
+    "blk.3.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 69
+    },
+    "blk.3.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 69
+    },
+    "blk.3.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 69
+    },
+    "blk.4.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 154
+    },
+    "blk.4.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 154
+    },
+    "blk.4.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 154
+    },
+    "blk.5.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 205
+    },
+    "blk.5.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 205
+    },
+    "blk.5.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 205
+    },
+    "blk.6.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 251
+    },
+    "blk.6.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 251
+    },
+    "blk.6.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 251
+    },
+    "blk.7.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 36
+    },
+    "blk.7.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 36
+    },
+    "blk.7.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 36
+    },
+    "blk.8.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 224
+    },
+    "blk.8.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 224
+    },
+    "blk.8.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 224
+    },
+    "blk.9.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 95
+    },
+    "blk.9.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 95
+    },
+    "blk.9.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 95
+    },
+    "blk.10.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 124
+    },
+    "blk.10.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 124
+    },
+    "blk.10.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 124
+    },
+    "blk.11.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 160
+    },
+    "blk.11.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 160
+    },
+    "blk.11.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 160
+    },
+    "blk.12.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 65
+    },
+    "blk.12.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 65
+    },
+    "blk.12.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 65
+    },
+    "blk.13.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 47
+    },
+    "blk.13.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 47
+    },
+    "blk.13.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 47
+    },
+    "blk.14.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 54
+    },
+    "blk.14.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 54
+    },
+    "blk.14.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 54
+    },
+    "blk.15.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 148
+    },
+    "blk.15.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 148
+    },
+    "blk.15.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 148
+    },
+    "blk.16.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 233
+    },
+    "blk.16.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 233
+    },
+    "blk.16.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 233
+    },
+    "blk.17.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 64
+    },
+    "blk.17.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 64
+    },
+    "blk.17.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 64
+    },
+    "blk.18.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 13
+    },
+    "blk.18.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 13
+    },
+    "blk.18.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 13
+    },
+    "blk.19.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 35
+    },
+    "blk.19.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 35
+    },
+    "blk.19.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 35
+    },
+    "blk.20.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 186
+    },
+    "blk.20.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 186
+    },
+    "blk.20.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 186
+    },
+    "blk.21.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 95
+    },
+    "blk.21.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 95
+    },
+    "blk.21.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 95
+    },
+    "blk.22.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 124
+    },
+    "blk.22.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 124
+    },
+    "blk.22.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 124
+    },
+    "blk.23.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 128
+    },
+    "blk.23.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 128
+    },
+    "blk.23.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 128
+    },
+    "blk.24.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 1
+    },
+    "blk.24.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 1
+    },
+    "blk.24.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 1
+    },
+    "blk.25.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 47
+    },
+    "blk.25.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 47
+    },
+    "blk.25.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 47
+    },
+    "blk.26.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 160
+    },
+    "blk.26.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 160
+    },
+    "blk.26.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 160
+    },
+    "blk.27.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 87
+    },
+    "blk.27.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 87
+    },
+    "blk.27.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 87
+    },
+    "blk.28.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 130
+    },
+    "blk.28.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 130
+    },
+    "blk.28.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 130
+    },
+    "blk.29.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 64
+    },
+    "blk.29.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 64
+    },
+    "blk.29.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 64
+    },
+    "blk.30.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 134
+    },
+    "blk.30.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 134
+    },
+    "blk.30.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 134
+    },
+    "blk.31.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 35
+    },
+    "blk.31.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 35
+    },
+    "blk.31.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 35
+    },
+    "blk.32.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 106
+    },
+    "blk.32.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 106
+    },
+    "blk.32.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 106
+    },
+    "blk.33.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 127
+    },
+    "blk.33.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 127
+    },
+    "blk.33.ffn_down_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 127
+    },
+    "blk.34.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 235
+    },
+    "blk.34.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 235
+    },
+    "blk.37.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 218
+    },
+    "blk.37.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 218
+    },
+    "blk.37.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 218
+    },
+    "blk.38.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 209
+    },
+    "blk.38.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 209
+    },
+    "blk.38.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 209
+    },
+    "blk.39.ffn_gate_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 227
+    },
+    "blk.39.ffn_up_exps.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": 227
+    },
+    "blk.39.ffn_down_exps.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": 227
+    }
+  },
+  "attention": {
+    "blk.0.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.1.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.1.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.2.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.2.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.3.attn_k.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.3.attn_v.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.4.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.4.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.5.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.5.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.6.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.6.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.7.attn_k.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.7.attn_v.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.8.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.8.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.9.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.9.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.10.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.10.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.11.attn_k.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.11.attn_v.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.12.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.12.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.13.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.13.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.14.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.14.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.15.attn_k.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.15.attn_v.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.16.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.16.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.17.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.17.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.18.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.18.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.19.attn_k.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.19.attn_v.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.20.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.20.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.21.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.21.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.22.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.22.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.23.attn_k.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.23.attn_v.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.24.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.24.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.25.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.25.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.26.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.27.attn_k.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.27.attn_v.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.28.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.28.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.29.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.29.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.30.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.30.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.31.attn_k.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.31.attn_v.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.32.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.32.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.33.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.33.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.34.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.34.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.35.attn_k.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.35.attn_v.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.36.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.36.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.37.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.37.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.38.ssm_alpha.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.38.ssm_beta.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.39.attn_k.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.39.attn_v.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    }
+  },
+  "shared": {
+    "blk.0.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.0.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.0.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.1.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.1.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.1.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.2.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.2.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.2.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.3.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.3.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.4.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.4.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.4.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.5.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.5.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.5.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.6.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.6.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.6.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.7.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.7.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.7.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.8.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.8.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.9.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.9.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.9.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.10.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.10.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.10.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.11.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.11.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.11.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.12.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.12.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.12.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.13.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.13.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.14.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.14.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.15.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.15.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.16.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.16.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.17.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.17.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.17.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.18.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.18.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.19.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.19.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.20.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.20.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.20.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.21.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.21.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.21.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.22.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.22.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.22.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.23.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.23.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.23.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.24.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.24.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.24.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.25.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.25.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.25.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.26.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.26.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.26.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.27.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.27.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.27.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.28.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.28.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.29.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.29.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.29.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.30.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.30.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.30.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.31.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.31.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.31.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.32.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.32.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.32.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.33.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.33.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.33.ffn_down_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.34.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.34.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.34.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.35.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.35.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.35.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.36.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.36.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.37.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.37.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.38.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.38.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.38.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.39.ffn_gate_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.39.ffn_up_shexp.weight": {
+      "type": "Q4_K",
+      "importance": true,
+      "expert": null
+    },
+    "blk.39.ffn_down_shexp.weight": {
+      "type": "Q6_K",
+      "importance": true,
+      "expert": null
+    }
+  }
+}

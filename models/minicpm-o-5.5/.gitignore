@@ -1,0 +1,17 @@
+/.runtime/
+/.venv/
+/.build/
+/.uv-cache/
+/.npm-cache/
+/bin/
+/src/
+/models/*
+!/models/weights.json
+/web/dist*/
+/web/examples.json
+/web/validation/
+/web/results/
+/benchmarks/fixtures/
+/benchmarks/runs/
+.DS_Store
+**/__pycache__/

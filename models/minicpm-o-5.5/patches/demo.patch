@@ -1,0 +1,1800 @@
+diff --git a/app/playground/app/App.tsx b/app/playground/app/App.tsx
+index bd547396410b98189ea4f152c97575f7da994590..8221b7e624fcc50044e7ee6a9db49ad4c62841c5 100644
+--- a/app/playground/app/App.tsx
++++ b/app/playground/app/App.tsx
+@@ -4,6 +4,8 @@ import logo from '../shared/assets/minicpm-o5-logo.png';
+ import { LangSwitch } from '../shared/ui/LangSwitch';
+ import { cases, galleryCases, mainCase } from './registry';
+ import { Sidebar } from './Sidebar';
++import { ThemeButton } from './LocalMonitor';
++import { TurnDialog } from './TurnDialog';
+ import { Experience, type Toggles } from './Experience';
+ import { Gallery } from './Gallery';
+ import { SessionArchive, type SessionRecord } from './SessionArchive';
+@@ -88,6 +90,10 @@ type Pending =
+ /** 高级选项里的设置：所有体验共用一份，只在这次打开页面期间有效（网站还没有用户的概念）。 */
+ type Advanced = Pick<
+   SessionSettings,
++  | 'localThink'
++  | 'localProactive'
++  | 'localVolume'
++  | 'localGeneration'
+   | 'contextModes'
+   | 'speedProbeUrl'
+   | 'maxSliceNums'
+@@ -126,6 +132,10 @@ const languageDefaults: Partial<Advanced> = {
+   systemPromptPlainVideo: null,
+ };
+ const initialAdvanced: Advanced = {
++  localThink: true,
++  localProactive: false,
++  localVolume: 1,
++  localGeneration: {},
+   contextModes: defaultContextModes(),
+   speedProbeUrl: CONFIGURED_SPEED_PROBE_URL,
+   maxSliceNums: 2,
+@@ -298,6 +308,7 @@ function PlaygroundApp({ mobile, bootstrap, catalog }: {
+   const [narrow, setNarrow] = useState(() => matchMedia('(max-width: 1200px)').matches);
+   const [developer, setDeveloper] = useState(false);
+   const [dialog, setDialog] = useState<'about' | 'help' | null>(null);
++  const [turnOpen, setTurnOpen] = useState(false);
+   const [pending, setPending] = useState<Pending | null>(null);
+   const [settings, setSettings] = useState(initial.settings);
+   // 会话记录只在这次打开网页期间保留（网站还没有用户的概念）。
+@@ -512,7 +523,8 @@ function PlaygroundApp({ mobile, bootstrap, catalog }: {
+   }
+   function activateWithLang(nextRoute: Route, nextToggles: Toggles, nextLang: Lang, start = false) {
+     if (nextRoute.kind === 'gallery' && !hasGallery) nextRoute = { kind: 'main' };
+-    if (nextRoute.kind === 'case' && !galleryCases.some((c) => c.id === nextRoute.id)) {
++    const nextId = nextRoute.kind === 'case' ? nextRoute.id : null;
++    if (nextId && !galleryCases.some((c) => c.id === nextId)) {
+       nextRoute = { kind: 'main' };
+     }
+     nextToggles = normalizeToggles(nextToggles);
+@@ -732,6 +744,12 @@ function PlaygroundApp({ mobile, bootstrap, catalog }: {
+     <Sidebar
+       collapsed={mobile ? false : collapsed || narrow}
+       onCollapse={mobile || narrow ? undefined : () => setCollapsed((v) => !v)}
++      controller={controller}
++      onTurn={() => {
++        if (controller?.busy || autoStart) return;
++        setMobileNavigation(false);
++        setTurnOpen(true);
++      }}
+       onNew={() => { setMobileNavigation(false); newSession(); }}
+       sessions={sessions}
+       active={viewing || shownRef.current}
+@@ -761,6 +779,7 @@ function PlaygroundApp({ mobile, bootstrap, catalog }: {
+               <img src={logo} alt="MiniCPM-o 5.5" draggable={false} />
+             </button>
+             <div className="mobile-header-actions">
++              <ThemeButton />
+               <LangSwitch onChange={changeLang} />
+               {/* Gallery 页没有会话可调：点「高级选项」回到对话页再打开（和电脑版一样） */}
+               {(viewedRecord || definition || route.kind === 'gallery') && (
+@@ -869,6 +888,8 @@ function PlaygroundApp({ mobile, bootstrap, catalog }: {
+           currentMode={main ? promptMode(toggles.tools, toggles.camera) : undefined}
+         />
+       )}
++      <TurnDialog open={turnOpen} onClose={()=>setTurnOpen(false)} controller={controller}
++        maxSlices={currentSettings?.maxSliceNums ?? 2} generation={currentSettings?.localGeneration}/>
+       {pending && (
+         <Dialog
+           title={
+@@ -954,17 +975,25 @@ function PlaygroundApp({ mobile, bootstrap, catalog }: {
+                   <p>
+                     {fcAllowed
+                       ? t(
+-                          '底部两个开关：打开「工具」，它能查天气、搜索、看地图，并把结果做成卡片展示；打开「摄像头」，它能看到你眼前的画面。',
++                          '开启「工具 FC」后，可以问现在几点，或让它算一下 37 乘 19。点视频旁的箭头，在摄像头和共享屏幕之间选择。',
+                         )
+                       : t('底部开关打开「摄像头」，它能看到你眼前的画面。')}
+                   </p>
+                 </li>
++                <li>
++                  <strong>{t('主动交流与思考')}</strong>
++                  <p>{t('高级选项里可以开启主动提醒。工具 FC 开启时支持原生思考，点击顶栏的「推理记录」可查看模型发出的思考和工具事件。')}</p>
++                </li>
++                <li>
++                  <strong>{t('文字与图片')}</strong>
++                  <p>{t('通话结束后可在左侧单独提问。可粘贴或拖入一张图片，⌘ Enter 发送。')}</p>
++                </li>
+                 <li>
+                   <strong>{t('对话中')}</strong>
+                   <p>
+                     {fcAllowed
+                       ? t(
+-                          '「结束对话」右边的小麦克风可以暂时闭麦，对话不会断。对话中切换工具或摄像头，会结束这一段、重新开始一段。',
++                          '可以直接插话，或点击「打断」停止播报。麦克风按钮可以暂时闭麦。切换工具或画面会新开会话。',
+                         )
+                       : t('「结束对话」右边的小麦克风可以暂时闭麦，对话不会断。对话中切换摄像头，会结束这一段、重新开始一段。')}
+                   </p>
+diff --git a/app/playground/app/DeskHeader.tsx b/app/playground/app/DeskHeader.tsx
+index 750daaac0b796fde3954bab6619717eb286ddd14..5895b52c5860293f8dcc567c62f38cd16eafa9c8 100644
+--- a/app/playground/app/DeskHeader.tsx
++++ b/app/playground/app/DeskHeader.tsx
+@@ -1,4 +1,5 @@
+ import { ChevronRight, Info, LayoutGrid } from 'lucide-react';
++import { ThemeButton } from './LocalMonitor';
+ import type { ReactNode } from 'react';
+ import { LangSwitch } from '../shared/ui/LangSwitch';
+ import type { Lang } from '../shared/i18n';
+@@ -57,6 +58,7 @@ export function DeskHeader({
+           <LayoutGrid size={15} />
+           <span>{t('高级选项')}</span>
+         </button>
++        <ThemeButton/>
+         <LangSwitch onChange={onLang} />
+       </div>
+     </header>
+diff --git a/app/playground/app/Experience.tsx b/app/playground/app/Experience.tsx
+index 26b67ef81f0efed14e96443f1c4b6883790f070c..87f84097597971d77e978f94f26c35bef0e975d8 100644
+--- a/app/playground/app/Experience.tsx
++++ b/app/playground/app/Experience.tsx
+@@ -26,11 +26,14 @@ import {
+   Video,
+   VideoOff,
+   MessageSquareText,
++  Hand,
++  PanelRight,
+   PanelLeft,
+ } from 'lucide-react';
+ import type { CaseDefinition, SessionPhase, SessionSettings } from '../shared/session/types';
+ import { defaultsFor, fcAllowed, type PromptMode } from '../shared/session/options';
+ import { SessionController } from '../shared/session/controller';
++import { ScreenFocus } from './ScreenFocus';
+ import { MobileCameraPreview } from '../mobile/CameraPreview';
+ import { DeveloperPanel } from '../shared/ui/DeveloperPanel';
+ import { EndpointNotice } from '../shared/ui/EndpointPicker';
+@@ -193,7 +196,7 @@ export function Experience({
+   const [subtitles, setSubtitles] = useState(true);
+   // 电脑版主入口底部的「字幕」开关，以及字幕区的折叠 / 展开。
+   // 没手动选过时：手机版默认打开字幕，电脑版默认关闭。
+-  const [captions, setCaptionsState] = useState(callPrefs.captions ?? mobile);
++  const [captions, setCaptionsState] = useState(callPrefs.captions ?? true);
+   const setCaptions = (value: boolean) => {
+     callPrefs.captions = value;
+     setCaptionsState(value);
+@@ -646,6 +649,14 @@ export function Experience({
+     }
+   }
+   startRef.current = start;
++  function hangUp() {
++    void controller.stop();
++    // End the capture itself. The official preview would otherwise reopen the camera.
++    if (liveVideo && toggles?.camera && onToggles) {
++      if (screen) stopScreenShare();
++      onToggles({ ...toggles, camera: false });
++    }
++  }
+   /** 「外部事件」场景：把输入框里的文字注入正在进行的会话。 */
+   async function send(text: string) {
+     try {
+@@ -700,7 +711,7 @@ export function Experience({
+       value={draft}
+       onChange={setDraft}
+       onSend={send}
+-      onStop={() => controller.stop()}
++      onStop={hangUp}
+       busy={false}
+       sendDisabled={!live || view.phase === 'connecting' || view.phase === 'queued'}
+       attachments={false}
+@@ -817,7 +828,7 @@ export function Experience({
+           </div>
+           <button
+             className={`start-button ${live ? 'stop' : ''}`}
+-            onClick={() => (live ? controller.stop() : void start())}
++            onClick={() => (live ? hangUp() : void start())}
+             aria-label={live ? t('结束对话') : t('开始对话')}
+             title={live ? t('结束对话') : t('开始对话')}
+             disabled={view.configLoading || view.recordingPending || (!live && videoStartBlocked) || (fc && !sceneReady)}
+@@ -901,15 +912,20 @@ export function Experience({
+     >
+       {mobile ? <span className="video-host" ref={videoHost} /> : <video ref={attachVideo} playsInline muted autoPlay />}
+       {mobile && <MobileCameraPreview videoRef={video} />}
++      {!mobile && screen && liveVideo && capture && capture.stream === screenStream() && (
++        <ScreenFocus key={capture.stream.id} stream={capture.stream} size={capture.size} />
++      )}
+       {settings.inputMode === 'live' && settings.showCaptureResolution !== false && captureSize && (
+         <span className="capture-resolution" aria-label={t('采集分辨率 · {size}', { size: captureSize })}>
+           {captureSize}
+         </span>
+       )}
+       {screen && settings.inputMode === 'live' && sharedAudio !== 'off' && (
+-        <div className="screen-audio-controls" role="status">
++        <div className="screen-audio-controls" role="status" title={sharedAudio === 'unavailable'
++          ? t('未获取共享声音，仅使用麦克风。请重新共享并勾选共享音频。')
++          : t('建议共享其他标签页并戴耳机，避免模型听到自己的回答。闭麦保留共享声音。')}>
+           {sharedAudio === 'unavailable' ? (
+-            <span>{t('未获取共享声音，仅使用麦克风。请重新共享并勾选共享音频。')}</span>
++            <span>{t('屏幕共享 · 仅麦克风')}</span>
+           ) : (
+             <label>
+               <input
+@@ -929,9 +945,6 @@ export function Experience({
+               </span>
+             </label>
+           )}
+-          <small>
+-            {t('建议共享其他标签页并戴耳机，避免模型听到自己的回答。闭麦保留共享声音。')}
+-          </small>
+         </div>
+       )}
+       <div className="video-label">
+@@ -1027,7 +1040,7 @@ export function Experience({
+         <button
+           className="secondary-button"
+           disabled={!live && videoStartBlocked}
+-          onClick={() => (live ? controller.stop() : void start())}
++          onClick={() => (live ? hangUp() : void start())}
+         >
+           {live ? t('结束') : t('开始')}
+         </button>
+@@ -1134,9 +1147,9 @@ export function Experience({
+     !mobile || !toggles?.tools || view.paused || view.muted
+       ? ''
+       : querying
+-        ? t('正在生成卡片')
++        ? t('正在调用本机工具')
+         : view.phase === 'listening'
+-          ? t('请描述生成卡片需求')
++          ? t('试着问「现在几点」')
+           : '';
+   const orbSrc = !live
+     ? orbIdle
+@@ -1180,10 +1193,10 @@ export function Experience({
+   );
+   const toolsControl = (disabled: boolean) => {
+     if (!fcAllowed || !toggles || !onToggles) return null;
+-    const toolsButton = callButton('tools', t('卡片制作'), toolsIcon, () => onToggles({ ...toggles, tools: !toggles.tools }), {
++    const toolsButton = callButton('tools', t('工具 FC'), toolsIcon, () => onToggles({ ...toggles, tools: !toggles.tools }), {
+       on: toggles.tools,
+       disabled,
+-      title: `${t('卡片制作')}${t('：')}${toggles.tools ? t('已开启，点击关闭') : t('已关闭，点击开启')}`,
++      title: `${t('工具 FC')}${t('：')}${toggles.tools ? t('已开启，点击关闭') : t('已关闭，点击开启')}`,
+     });
+     // 手机版不用「收起 / 展开卡片」箭头：直接放按钮，按钮栏的排序和等分才对得上
+     if (!canCollapseCards || mobile) return toolsButton;
+@@ -1210,7 +1223,7 @@ export function Experience({
+       <div className="call-video" ref={sourceMenuRef}>
+         {callButton(
+           'video',
+-          mobile && toggles.camera ? t('关闭视频') : t('视频'),
++          mobile && toggles.camera ? t('关闭视频') : videoSource === 'screen' ? t('共享屏幕') : t('摄像头'),
+           mobile ? <Video size={22} /> : toggles.camera ? <Video size={18} /> : <VideoOff size={18} />,
+           () => void toggleVideo(),
+           {
+@@ -1281,6 +1294,9 @@ export function Experience({
+   const callBar = toggles && onToggles && (
+     <div className={`call-bar ${videoFull && !recordOpen ? 'over-video' : ''}`} role="toolbar" aria-label={t('对话控制')}>
+       {toolsControl(switching)}
++      {!mobile && callButton('interrupt', t('打断'), <Hand size={18}/>, () => controller.interrupt(), {
++        disabled: !view.startedAt, title: t('打断并继续聆听'),
++      })}
+       {callButton('captions', t('字幕'), captionsIcon, () => setCaptions(!captions), {
+         on: captions,
+         title: captions ? t('隐藏字幕') : t('显示字幕'),
+@@ -1292,7 +1308,7 @@ export function Experience({
+         </div>
+       )}
+       {/* 电脑版先隐藏底部「退出」：会话区左上角已有红色挂断按钮，功能重复（代码保留，去掉 mobile && 即恢复）；手机版没有挂断按钮，照常显示 */}
+-      {mobile && callButton('exit', t('退出'), <X size={mobile ? 22 : 18} />, () => controller.stop(), {
++      {mobile && callButton('exit', t('退出'), <X size={mobile ? 22 : 18} />, hangUp, {
+         className: 'exit',
+         title: t('结束对话'),
+       })}
+@@ -1360,7 +1376,7 @@ export function Experience({
+       <button
+         type="button"
+         className="call-timer-hangup"
+-        onClick={() => controller.stop()}
++        onClick={hangUp}
+         aria-label={t('挂断通话')}
+         title={t('挂断通话')}
+       >
+@@ -1436,7 +1452,9 @@ export function Experience({
+             <div className="stage-orb desk-orb">
+               {stateOrb()}
+               <h1 className={live ? 'live' : ''}>{live ? callStatus : mainIdleTitle()}</h1>
+-              {!live && <p>{mainIdleHint()}</p>}
++              {!live && <p>{settings.inputMode === 'file'
++                ? t('文件在本机按实时节奏播放。') : settings.localProactive
++                  ? t('已开启主动提醒，随时可以插话。') : mainIdleHint()}</p>}
+               {/* 手机版开着卡片制作：聆听中 / 查询中下面加一行副标题，告诉用户现在该做什么 */}
+               {live && cardHint && <p className="call-hint">{cardHint}</p>}
+             </div>
+@@ -1539,7 +1557,14 @@ export function Experience({
+             developer={developer}
+             onDeveloper={() => setDeveloper(!developer)}
+             onLang={onLang}
+-            cadenceBoard={cadenceBoard}
++            cadenceBoard={<>
++              {cadenceBoard}
++              <button type="button" className={'desk-header-button local-log '+(debugSide ? 'pressed' : '')}
++                onClick={()=>onSettings({debugSidePanel:!debugSide})} aria-pressed={debugSide}
++                aria-label={t('推理记录')} title={t('推理记录')}>
++                <PanelRight size={16}/><span>{t('推理记录')}</span>
++              </button>
++            </>}
+           />
+         ) : (
+           <header className="workspace-header">
+diff --git a/app/playground/app/Sidebar.tsx b/app/playground/app/Sidebar.tsx
+index 7eb2d3235a30ca2259e46af6612d263258457c35..2b7566ea609f6c70ed6295da9ce6f5131fbbad1b 100644
+--- a/app/playground/app/Sidebar.tsx
++++ b/app/playground/app/Sidebar.tsx
+@@ -1,4 +1,5 @@
+ import {
++  Images,
+   ArrowUpRight,
+   Camera,
+   ChevronLeft,
+@@ -8,7 +9,10 @@ import {
+   Plus,
+   Wrench,
+ } from 'lucide-react';
++import { useSyncExternalStore } from 'react';
+ import type { SessionRecord } from './SessionArchive';
++import type { SessionController } from '../shared/session/controller';
++import { LocalMonitor } from './LocalMonitor';
+ import { galleryCases } from './registry';
+ import logo from '../shared/assets/minicpm-o5-logo.png';
+ import { DesignIcon } from '../shared/ui/DesignIcon';
+@@ -17,20 +21,25 @@ import { t, useLang } from '../shared/i18n';
+ 
+ export function Sidebar({
+   collapsed,
++  controller,
+   onCollapse,
+   onNew,
++  onTurn,
+   sessions,
+   active,
+   onOpen,
+ }: {
+   collapsed: boolean;
++  controller?: SessionController|null;
+   onCollapse?: () => void;
+   onNew: () => void;
++  onTurn: () => void;
+   sessions: SessionRecord[];
+   active: string | null;
+   onOpen: (id: string) => void;
+ }) {
+   useLang();
++  const busy = useSyncExternalStore(controller?.subscribe ?? (() => () => {}), () => Boolean(controller?.busy));
+   // 左上角的标志：展开时是带名字的横版 MiniCPM-o 5.5，收起时只留左边的方形图标（同一张图裁出来）。
+   return (
+     <aside className={`sidebar ${collapsed ? 'collapsed' : ''}`}>
+@@ -51,6 +60,11 @@ export function Sidebar({
+         <Plus size={20} strokeWidth={2.4} />
+         <span>{t('新对话')}</span>
+       </button>
++      <button className="new-session local-turn-launch" type="button" onClick={onTurn}
++        aria-label={t('文字与图片')} disabled={busy} title={busy ? t('请先结束通话。') : t('文字与图片')}>
++        <Images size={18} />
++        <span>{t('文字与图片')}</span>
++      </button>
+       <div className="nav-scroll" aria-label={t('会话记录')}>
+         <div className="nav-group-label">
+           <span className="nav-group-text">{t('会话记录')}</span>
+@@ -93,26 +107,10 @@ export function Sidebar({
+             );
+           })
+         ) : (
+-          <p className="session-empty">{t('本次打开网页期间的会话会列在这里，刷新后清空。')}</p>
++          <p className="session-empty">{t('刷新页面后清空本次记录。')}</p>
+         )}
+       </div>
+-      {/* 新版设计稿暂不显示侧栏底部的「项目与文档」和署名。
+-      <div className="sidebar-footer">
+-        <a
+-          className="docs-link"
+-          href="https://github.com/OpenBMB/MiniCPM-o"
+-          target="_blank"
+-          rel="noreferrer"
+-        >
+-          <DesignIcon name="document" size={18} />
+-          <span>{t('项目与文档')}</span>
+-          <ArrowUpRight size={12} />
+-        </a>
+-        <div className="sidebar-bottom">
+-          <span>{t('OpenBMB × 面壁智能')}</span>
+-        </div>
+-      </div>
+-      */}
++      <LocalMonitor collapsed={collapsed} controller={controller}/>
+       {/* 收起时：底部右侧的「>」把会话记录栏向右展开 */}
+       {onCollapse && collapsed && (
+         <button type="button" className="nav-toggle nav-expand" aria-label={t('展开会话记录')} title={t('展开会话记录')} onClick={onCollapse}>
+diff --git a/app/playground/app/main.tsx b/app/playground/app/main.tsx
+index 89ed1a1e08ce160414c4b26f0910a5613d10aa49..0ca0eb4f9f6747f5a7ecb98192b50b793b1b3d1a 100644
+--- a/app/playground/app/main.tsx
++++ b/app/playground/app/main.tsx
+@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
+ import { App } from './App';
+ import { mobileEntryUrl } from '../mobile/device';
+ import './styles.css';
++import './local.css';
+ 
+ const mobile = mobileEntryUrl();
+ if (mobile) location.replace(mobile);
+diff --git a/app/playground/app/sessionTitle.ts b/app/playground/app/sessionTitle.ts
+index db287cacd46964a22b4e6973f3d9dcdea4835292..b9fb5312778334e4109d6cd23af16fe0905798e6 100644
+--- a/app/playground/app/sessionTitle.ts
++++ b/app/playground/app/sessionTitle.ts
+@@ -1,11 +1,9 @@
+ import type { TimelineItem, UnitRecord } from '../shared/session/types';
+-import { applicationUrl } from '../shared/session/urls';
+ import type { Lang } from '../shared/i18n';
+ 
+ // 会话取名分两次：有了实际内容先取一个临时名字，挂断时按整段再取一次覆盖。
+ // 语音对话开头常是寒暄，所以不在第一次回复后就取：等模型调过工具，或说的话攒够一定字数。
+ const SPOKEN_ENOUGH = 40;
+-const MAX_TRANSCRIPT = 6000;
+ type TitleContext = { agent: string; units: UnitRecord[] };
+ 
+ function spokenLength(timeline: TimelineItem[]) {
+@@ -45,49 +43,17 @@ function hasExternalInput(context: TitleContext) {
+   );
+ }
+ 
+-/** 把文本区整理成给小模型看的记录：说的话、思考、工具和卡片标题。 */
+-function transcript(timeline: TimelineItem[], context?: TitleContext) {
+-  const lines = timeline.flatMap((item) => {
+-    if (item.kind === 'user') return item.text.trim() ? [`用户说：${item.text.trim()}`] : [];
+-    if (item.kind === 'speech') return item.text.trim() ? [`助手说：${item.text.trim()}`] : [];
+-    if (item.kind === 'think') return item.text.trim() ? [`助手思考：${item.text.trim()}`] : [];
+-    if (item.kind === 'tool') {
+-      const args = JSON.stringify(item.args || {});
+-      const card = item.cardTitle ? `，展示卡片「${item.cardTitle}」` : '';
+-      return [`调用工具 ${item.name}(${args})${card}`];
+-    }
+-    return [];
+-  });
+-  if (context) {
+-    lines.unshift(`体验：${context.agent}`);
+-    lines.push(
+-      ...context.units.flatMap((unit) =>
+-        unit.inputs
+-          .filter((input) => input.kind === 'event')
+-          .map((input) => `外部消息：${input.text}`),
+-      ),
+-    );
++/** Derive a short title in this tab. No additional model, service or transcript upload. */
++export async function requestTitle(timeline: TimelineItem[], lang: Lang, _context?: TitleContext) {
++  const call = timeline.find(item => item.kind === 'tool');
++  if (call?.kind === 'tool') {
++    if (call.name === 'calculator') return String(call.args?.expression || (lang === 'en' ? 'Calculator' : '计算器')).slice(0, 30);
++    if (call.name === 'get_current_time') return lang === 'en' ? 'Local time' : '本机时间';
+   }
+-  const text = lines.join('\n');
+-  // 太长时保留开头和结尾：开头是用户来意，结尾是最后聊到的事。
+-  return text.length > MAX_TRANSCRIPT
+-    ? `${text.slice(0, MAX_TRANSCRIPT / 2)}\n……\n${text.slice(-MAX_TRANSCRIPT / 2)}`
+-    : text;
+-}
+-
+-/** 请小模型取名；没配置或失败时返回空，侧栏保持「会话 N」。 */
+-export async function requestTitle(timeline: TimelineItem[], lang: Lang, context?: TitleContext) {
+-  try {
+-    const response = await fetch(applicationUrl('', '/api/demos/_title'), {
+-      method: 'POST',
+-      headers: { 'Content-Type': 'application/json' },
+-      body: JSON.stringify({ transcript: transcript(timeline, context), lang }),
+-      signal: AbortSignal.timeout(30000),
+-    });
+-    if (!response.ok) return '';
+-    const body = await response.json();
+-    return typeof body.title === 'string' ? body.title.trim() : '';
+-  } catch {
+-    return '';
++  for (const item of timeline) {
++    if (item.kind !== 'speech' && item.kind !== 'user') continue;
++    const text = item.text.trim().replace(/\s+/g, ' ');
++    if (text) return [...text].slice(0, 22).join('');
+   }
++  return '';
+ }
+diff --git a/app/playground/mobile/main.tsx b/app/playground/mobile/main.tsx
+index 907da095cf9d8e58891424a0d84057768795ea80..8fddd4b8a6c256e1b1f89497f40e071fd7fb69b0 100644
+--- a/app/playground/mobile/main.tsx
++++ b/app/playground/mobile/main.tsx
+@@ -8,6 +8,7 @@ import { installAudioUnlock } from '../shared/media/audio-unlock';
+ installAudioUnlock();
+ import '../app/styles.css';
+ import './styles.css';
++import '../app/local.css';
+ 
+ function resizeViewport() {
+   document.documentElement.style.setProperty('--mobile-height', `${window.visualViewport?.height || window.innerHeight}px`);
+diff --git a/app/playground/shared/media/files.ts b/app/playground/shared/media/files.ts
+index f9aeca56fc8cd41281d33943d783a07ea26fc1d9..46857328ca65249026ad369eec60d512190005c3 100644
+--- a/app/playground/shared/media/files.ts
++++ b/app/playground/shared/media/files.ts
+@@ -2,7 +2,8 @@ import type { ContentPart } from '../session/types';
+ import { t } from '../i18n';
+ 
+ export function base64(buffer: ArrayBufferLike) {
+-  const bytes = new Uint8Array(buffer);
++  const bytes = new Uint8Array(buffer) as Uint8Array & { toBase64?: () => string };
++  if (bytes.toBase64) return bytes.toBase64();
+   let text = '';
+   for (let i = 0; i < bytes.length; i += 8192)
+     text += String.fromCharCode(...bytes.subarray(i, i + 8192));
+diff --git a/app/playground/shared/media/ordinary.ts b/app/playground/shared/media/ordinary.ts
+index 3e9845f7aa22f0550cccb28c1c97a445a4446159..9ccc1fe3bb58b822eaf2603d3b3a68b691233c13 100644
+--- a/app/playground/shared/media/ordinary.ts
++++ b/app/playground/shared/media/ordinary.ts
+@@ -1,4 +1,5 @@
+ import workletUrl from '../../../shared/duplex/lib/capture-processor.js?url';
++import { recoverAudio, noteCall } from './call-health';
+ import { releaseMicrophone } from './audio-unlock';
+ import nativeWorkletUrl from './native-capture-processor.js?url';
+ import { resampleAudio } from '../../../shared/core/duplex-utils.js';
+@@ -10,6 +11,7 @@ import { screenStream, type VideoSource } from './screen-share';
+ import { ScreenAudioMixer } from './screen-audio-mixer';
+ import { cameraDeviceId, openFacingCamera } from '../../../shared/core/camera-facing.js';
+ import { applyFilePlayback, filePlaybackVolume } from './file-playback';
++import { regionPixels, screenRegions, type Region } from './screen-region';
+ import { encodeVideoFrame } from './video-frame';
+ 
+ export function openLiveCamera(
+@@ -54,7 +56,7 @@ export interface InputSource {
+   toggleMirror?(): void;
+ }
+ 
+-/** Cameras and shared screens send complete frames at their captured dimensions. */
++/** Send native pixels. Only a user-selected screen region changes the bounds. */
+ export class OrdinaryLive implements InputSource {
+   private stream: MediaStream | null = null;
+   private camera: MediaStream | null;
+@@ -74,6 +76,8 @@ export class OrdinaryLive implements InputSource {
+   private source: VideoSource;
+   /** 换来源、翻转镜头的那一瞬间没有画面，沿用最后一帧。 */
+   private lastFrame = '';
++  private lastRegion?: Region;
++  private readonly lifetime = new AbortController();
+   constructor(
+     private settings: SessionSettings,
+     private video: HTMLVideoElement | null,
+@@ -162,6 +166,21 @@ export class OrdinaryLive implements InputSource {
+     this.node.port.postMessage({ command: 'start' });
+     await ctx.resume();
+     this.ensure();
++    const { signal } = this.lifetime;
++    if (!native) recoverAudio(ctx, '麦克风采集', signal);
++    for (const track of stream.getAudioTracks()) {
++      track.addEventListener('mute', () => noteCall('麦克风暂时无输入'), { signal });
++      track.addEventListener('unmute', () => noteCall('麦克风恢复输入'), { signal });
++      track.addEventListener('ended', () => noteCall('麦克风连接结束'), { signal });
++    }
++    if (video) {
++      const resumeVideo = () => {
++        if (video.paused && video.srcObject === this.camera && this.camera?.active)
++          void video.play().catch(() => {});
++      };
++      document.addEventListener('visibilitychange', resumeVideo, { signal });
++      document.addEventListener('resume', resumeVideo, { signal });
++    }
+   }
+   private connectCapture() {
+     const { ctx, microphone, node } = this;
+@@ -225,6 +244,11 @@ export class OrdinaryLive implements InputSource {
+   }
+   private frame() {
+     const video = this.video!;
++    const selection = this.source === 'screen' && this.camera ? screenRegions.get(this.camera) : undefined;
++    if (this.lastRegion !== selection) {
++      this.lastFrame = '';
++      this.lastRegion = selection;
++    }
+     if (
+       !video.videoWidth ||
+       !this.camera?.getVideoTracks().some((track) => track.readyState === 'live')
+@@ -233,8 +257,9 @@ export class OrdinaryLive implements InputSource {
+       throw new Error(t('摄像头没有可用画面。'));
+     }
+     const { videoWidth: sw, videoHeight: sh } = video;
+-    const width = sw,
+-      height = sh;
++    const { x, y, w: width, h: height } = selection
++      ? regionPixels(selection, sw, sh)
++      : { x: 0, y: 0, w: sw, h: sh };
+     this.canvas.width = width;
+     this.canvas.height = height;
+     const ctx = this.canvas.getContext('2d')!;
+@@ -243,9 +268,9 @@ export class OrdinaryLive implements InputSource {
+       ctx.translate(width, 0);
+       ctx.scale(-1, 1);
+     }
+-    ctx.drawImage(video, 0, 0);
++    ctx.drawImage(video, x, y, width, height, 0, 0, width, height);
+     ctx.restore();
+-    this.lastFrame = encodeVideoFrame(this.canvas, this.settings.videoFrameEncoding, this.settings.jpegQuality);
++    this.lastFrame = encodeVideoFrame(this.canvas, selection ? 'png' : this.settings.videoFrameEncoding, this.settings.jpegQuality);
+     return this.lastFrame;
+   }
+   meterNodes() {
+@@ -307,6 +332,7 @@ export class OrdinaryLive implements InputSource {
+   stop() {
+     if (this.cancelled) return;
+     this.cancelled = true;
++    this.lifetime.abort();
+     this.node?.port.postMessage({ command: 'stop' });
+     this.node?.disconnect();
+     this.silent?.disconnect();
+diff --git a/app/playground/shared/session/controller.ts b/app/playground/shared/session/controller.ts
+index 18763485634b680a8af492603ddc80228596fd75..0474b4c8de6f23b9d6caf4a585293bea8188dcc3 100644
+--- a/app/playground/shared/session/controller.ts
++++ b/app/playground/shared/session/controller.ts
+@@ -12,7 +12,7 @@ import { finalizePlayback, waitForSocketClose } from '../../../shared/core/sessi
+ import { FcRealtimeClient } from '../../../shared/core/realtime-client.js';
+ import { AudioPlayer } from '../../../shared/core/audio-player.js';
+ import { textFromSteps } from '../../../shared/core/ui-utils.js';
+-import { withVideoSlot } from '../../../shared/core/system-prefixes.js';
++import { localPrefix, proactivePrompt, engineConfig, ReplyPlayback, connectionMessage } from './local';
+ import { OrdinaryLive, ordinaryFile, type InputSource, type MediaChunk } from '../media/ordinary';
+ import {
+   MINICPM_MODEL_ID,
+@@ -53,6 +53,7 @@ import {
+   type SessionCadenceEvent,
+ } from './types';
+ import { getLang, t } from '../i18n';
++import { noteCall, observeCall, recoverAudio } from '../media/call-health';
+ import { screenStream } from '../media/screen-share';
+ import {
+   isSharedAudio,
+@@ -67,8 +68,8 @@ const uid = () =>
+ const messageOf = (error: unknown) => {
+   // 麦克风 / 摄像头被拒绝时浏览器只给一句「Permission denied」：换成能照着做的提示。
+   if ((error as Error)?.name === 'NotAllowedError' || (error as Error)?.name === 'SecurityError')
+-    return t('没有麦克风或摄像头权限：请在浏览器地址栏左侧的网站设置里允许麦克风（和摄像头），并在手机系统设置里允许浏览器使用麦克风；如果页面提示证书不受信任，请先在手机上安装并信任本机证书（打开 /minicpmo-cert.crt 下载）。');
+-  const message = explainServiceMessage(error instanceof Error ? error.message : String(error));
++    return t('请在浏览器的网站设置和 macOS「隐私与安全性」中允许使用相应的麦克风、摄像头或屏幕录制权限。');
++  const message = connectionMessage(explainServiceMessage(error instanceof Error ? error.message : String(error)));
+   // UC 等浏览器自己改写了麦克风接口：关闭 WebRTC 时只允许摄像头，网页拿不到麦克风，代码绕不过去。
+   if (/webrtc is disabled|only camera is supported/i.test(message))
+     return t('当前浏览器禁止网页使用麦克风（UC 等浏览器关闭了 WebRTC，只允许摄像头），无法语音对话。请换用 Chrome、Edge、QQ 浏览器或手机自带浏览器打开本页面。');
+@@ -356,22 +357,31 @@ export class SessionController {
+     };
+   }
+   private player: any = null;
++  private playback = new ReplyPlayback();
+   /** Optional local playback policy. The duplex uplink and event history stay intact. */
+   acceptPlayback?: (event: { unit_index: number }) => boolean;
+   interruptPlayback() {
+-    if (!this.player || this.view.muted || this.view.paused) return false;
+-    const pending = this.player.nextTime > this.player.ctx?.currentTime;
+-    if (!pending && !this.player.turnActive && this.view.phase !== 'speaking') return false;
++    if (!this.player) return false;
+     this.player.interrupt();
+     this.speech('', true);
+     this.update({ phase: 'listening' });
+     return true;
+   }
++  interrupt() {
++    if (!this.busy) return;
++    this.playback.interrupt();
++    this.interruptPlayback();
++    try {
++      this.fc?.interrupt();
++      this.ordinary?.interrupt();
++    } catch (error) { this.setError(error); }
++  }
+   private preparedMicrophone: MediaStream | null = null;
+   private preparedCamera: { stream: MediaStream; video: HTMLVideoElement; owned: boolean } | null = null;
+   private scene: Scene | null = null;
+   private sceneFactory: SceneFactory | null = null;
+   private stage: HTMLElement | null = null;
++  private callHealth?: AbortController;
+   private fcTimer?: ReturnType<typeof setTimeout>;
+   private fetchAbort?: AbortController;
+   defaults: any = null;
+@@ -422,6 +432,7 @@ export class SessionController {
+   updateSettings(settings: SessionSettings) {
+     const previous = this.latestSettings;
+     this.latestSettings = settings;
++    if (previous?.localVolume !== settings.localVolume) this.player?.setOutputVolume(settings.localVolume ?? 1);
+     if (previous && previous.apiBase !== settings.apiBase) {
+       this.update({ sessionId: '' });
+     } else if (previous && previous.modelId !== settings.modelId && !this.busy) {
+@@ -498,6 +509,7 @@ export class SessionController {
+   private playResult(player: any, recorder: any, result: PlaybackResult, active: boolean) {
+     const { text, audio, endTurn, recvTime, metadata } = result;
+     if (endTurn) {
++      this.playback.end(metadata?.unitIndex);
+       player.endTurn();
+       recorder?.finalizeSubtitle?.();
+       if (active) {
+@@ -506,6 +518,7 @@ export class SessionController {
+       }
+       return;
+     }
++    if (!this.playback.allow(metadata?.unitIndex)) return;
+     if (text) {
+       recorder?.addSubtitleUnit?.(text);
+       if (active) this.speech(text, false, metadata?.unitIndex, metadata?.inputId);
+@@ -1069,17 +1082,18 @@ export class SessionController {
+     this.onSettings?.({ segmentsJson: JSON.stringify(segments, null, 2) });
+     // 开摄像头时给开头的统一前缀补上画面那一句；只改发出去的这份，面板里的 segments 不动。
+     const prefixAt = segments.findIndex((segment: any) => segment?.kind === 'text');
+-    if (settings.fcVideo && prefixAt >= 0)
+-      segments = segments.map((segment: any, i: number) =>
+-        i === prefixAt ? { ...segment, text: withVideoSlot(segment.text) } : segment,
+-      );
++    if (prefixAt >= 0)
++      segments[prefixAt].text = localPrefix(settings.localThink !== false, Boolean(settings.fcVideo));
+     // 高级选项里改过的前缀段、任务段（开画面、不开画面各一份）只改发出去的这份；任务段里的会话时间照样刷新。
+     const edited = settings.systemTextActive ? withSystemText(segments, settings) : segments;
+     if (edited !== segments)
+       segments = (await this.scene?.prepareSystem?.(structuredClone(edited))) || edited;
+     if (!segments.length) throw new Error(t('System segments 至少需要一个文本段。'));
+     const wantsVideo = Boolean(this.definition.video || settings.fcVideo);
++    const task = segments.at(-1);
++    if (task) task.text = proactivePrompt(task.text, settings, wantsVideo);
+     return {
++      ...engineConfig(settings),
+       fc_duplex: true,
+       system: { segments, ...(tools.length ? { tools } : {}) },
+       generate_audio: true,
+@@ -1119,6 +1133,8 @@ export class SessionController {
+       throw new Error(t('WebRTC 需要使用实时输入。'));
+     if (!webrtc) this.requireModel(settings);
+     const teardown = this.stop();
++    const health = this.callHealth = new AbortController();
++    if (settings.inputMode === 'live') observeCall(health.signal);
+     const epoch = this.epoch;
+     const current = () => this.alive && this.epoch === epoch;
+     this.requestPermissions();
+@@ -1233,8 +1249,7 @@ export class SessionController {
+       this.update({ traceId: this.activeTrace.traceId });
+       const player = new (AudioPlayer as any)({
+         trace: this.activeTrace,
+-        renderedAudioUploadUrl:
+-          this.options.renderedAudioUploadUrl ?? publicPath('/api/diagnostics/rendered-audio'),
++        renderedAudioUploadUrl: '',
+         getPlaybackDelayMs: () => this.latestSettings?.playbackDelay ?? settings.playbackDelay,
+         reportGaps: !webrtc && settings.audioGapDiagnostics !== false,
+       });
+@@ -1269,8 +1284,10 @@ export class SessionController {
+       }
+       // 用点按时解锁好的声音（见 audio-unlock.ts），自动开始的会话在手机上才有声音。
+       player.init(takePrimedAudio());
++      player.setOutputVolume(settings.localVolume ?? 1);
+       trackAudio(player.ctx);
+       await player.ctx?.resume();
++      if (current() && player.ctx && settings.inputMode === 'live') recoverAudio(player.ctx,'声音播放',health.signal);
+       if (!current()) return;
+       if (!webrtc && settings.recordSession) await player.startRenderedRecording();
+       if (!current()) return;
+@@ -1384,7 +1401,7 @@ export class SessionController {
+         const liveCamera = Boolean(input.getCameraStream?.());
+         const recordCamera = liveCamera && localCameraEnabled;
+         if (recorder && wantsVideo && !recorder.recording && (settings.recordSession || recordCamera)) {
+-          this.downloadCameraRecording = recordCamera;
++          this.downloadCameraRecording = recordCamera || Boolean(settings.recordSession && settings.inputMode === 'live');
+           try {
+             await recorder.start(
+               {
+@@ -1428,6 +1445,7 @@ export class SessionController {
+         let closingReason = t('会话已结束');
+         session.onSystemLog = (text: string) => {
+           if (!current()) return;
++          if (/^Connection ended/.test(text)) noteCall('连接断开 ' + (text.match(/\b\d{4}\b/)?.[0] || ''));
+           this.log('system', text);
+           if (/Session closed|Session stopped|Timeout:|reached limit|Connection ended/.test(text))
+             closingReason = text;
+@@ -1468,6 +1486,8 @@ export class SessionController {
+         };
+         session.onProtocolEvent = (event: any) => {
+           if (!current()) return;
++          if (event.dir === 'server' && (event.type === 'response.interrupted' || event.full?.kind === 'interrupt') &&
++              !this.playback.acknowledge()) this.interruptPlayback();
+           if (event.dir === 'server' && event.full) this.ordinaryUnit(event.full);
+           if (event.type === 'session.created') this.sessionFacts(event.full || {});
+           if (event.type === 'session.config')
+@@ -1502,8 +1522,8 @@ export class SessionController {
+           if (data.chunksSent !== undefined) this.update({ unit: data.chunksSent });
+         };
+         await session.start(
+-          settings.systemPrompt,
+-          ordinaryPayload(settings, wantsVideo),
++          proactivePrompt(settings.systemPrompt, settings, wantsVideo),
++          { ...ordinaryPayload(settings, wantsVideo), ...engineConfig(settings) },
+           async () => {
+             if (!current()) throw new Error(t('启动已取消。'));
+             await startInput();
+@@ -1540,8 +1560,9 @@ export class SessionController {
+               fail(error);
+             }
+           },
+-          onStatus: (text: string) => {
++          onStatus: (text: string, code?: number) => {
+             if (current() && text === 'WebSocket closed') {
++              noteCall('连接断开 ' + (code ?? '') + (document.hidden ? ' · 后台' : ' · 前台'));
+               if (this.fileFinishing) this.finishFileReplay();
+               else fail(new Error(t('会话连接已断开，请重新开始。')));
+             }
+@@ -1577,8 +1598,14 @@ export class SessionController {
+   private timelineEvent(event: any) {
+     const type = event.type;
+     const callId = String(event.tool_call_id || '');
+-    if (type === 'response.think.delta') this.appendTimeline('think', textFromSteps(event.steps));
+-    else if (type === 'response.think.end') this.sealTimeline('think');
++    if (type === 'response.think.delta') {
++      this.appendTimeline('think', textFromSteps(event.steps));
++      if (this.view.phase !== 'speaking') this.update({phase:'generating'});
++    }
++    else if (type === 'response.think.end') {
++      this.sealTimeline('think');
++      if (this.view.phase === 'generating') this.update({ phase: 'listening' });
++    }
+     else if (type === 'response.tool_call.begin' && callId)
+       this.updateTool(callId, {
+         status: 'calling',
+@@ -1627,6 +1654,9 @@ export class SessionController {
+       return;
+     }
+     this.captureEvent('server', event);
++    if ((type === 'response.interrupted' || (type === 'response.spoken.end' && event.reason === 'interrupt')) &&
++        !this.playback.acknowledge())
++      this.interruptPlayback();
+     const responseUnit = Number(event.unit_index);
+     if (Number.isInteger(responseUnit) && responseUnit >= 0) {
+       const latestInput = Number(this.view.metrics.latest_input_unit);
+@@ -1691,7 +1721,12 @@ export class SessionController {
+             : 'unavailable',
+       });
+     }
++    if (type === 'session.closed') noteCall('会话结束 ' + (/^[a-z_]{1,40}$/.test(event.reason || '') ? event.reason : ''));
+     if (type === 'session.closed' && !event.error && !event.diagnostic) {
++      if (event.reason && connectionMessage(event.reason) !== event.reason) {
++        fail(new Error(event.reason));
++        return;
++      }
+       if (this.fileFinishing) {
+         this.finishFileReplay();
+         return;
+@@ -1792,8 +1827,8 @@ export class SessionController {
+       if (this.acceptPlayback?.(event) !== false)
+         this.playResult(this.player, this.recorder, { text, audio: event.audio, metadata }, true);
+     }
+-    if (type === 'response.spoken.end' && ['listen', 'turn_eos'].includes(event.reason)) {
+-      this.playResult(this.player, this.recorder, { endTurn: true }, true);
++    if (type === 'response.spoken.end' && ['listen', 'turn_eos', 'interrupt'].includes(event.reason)) {
++      this.playResult(this.player, this.recorder, { endTurn: true, metadata }, true);
+     }
+     if (type === 'response.tool_call.delta')
+       this.scene?.onToolCallDelta?.(event, textFromSteps(event.steps));
+@@ -1867,6 +1902,9 @@ export class SessionController {
+     if (camera.video.srcObject === camera.stream) camera.video.srcObject = null;
+   }
+   stop({ drain = false } = {}) {
++    this.callHealth?.abort();
++    this.callHealth = undefined;
++    this.playback = new ReplyPlayback();
+     const recorder = this.recorder;
+     const downloadCameraRecording = this.downloadCameraRecording;
+     const recordingId = this.view.recordingSessionId || this.view.sessionId || 'session';
+diff --git a/app/playground/shared/session/options.ts b/app/playground/shared/session/options.ts
+index 4731906b22c7e6fbec33a011f047b9eb5e7a45c8..1fea996f9a468a2551a2547109ffb2d5b5965a40 100644
+--- a/app/playground/shared/session/options.ts
++++ b/app/playground/shared/session/options.ts
+@@ -20,7 +20,7 @@ export function normalizeMaxSliceNums(value: unknown): SessionSettings['maxSlice
+ 
+ export const MINICPM_MODEL_ID = 'MiniCPM-o-5.5';
+ export const DEFAULT_API_BASE =
+-  import.meta.env.VITE_PLAYGROUND_DEFAULT_API || 'https://api.modelbest.cn';
++  location.origin;
+ export const fcAllowed = import.meta.env.VITE_PLAYGROUND_ALLOW_FC !== '0';
+ 
+ // Deployments with an off-only backend must send that choice explicitly in every mode.
+@@ -65,7 +65,7 @@ export function defaultsFor(id: CaseId, mobile = false): SessionSettings {
+     jpegQuality: DEFAULT_JPEG_QUALITY,
+     showCaptureResolution: true,
+     recordCameraLocally: false,
+-    recordSession: true,
++    recordSession: false,
+     recordingMime: 'auto',
+     recordingSubtitles: true,
+     subtitleHeight: 25,
+@@ -229,7 +229,7 @@ export function ordinaryPayload(s: SessionSettings, video: boolean) {
+ 
+ // Keep the old pages' configuration persistence separate from transient session/media state.
+ export function persistedSettings(id: CaseId, s: SessionSettings): Partial<SessionSettings> {
+-  const keys: (keyof SessionSettings)[] = ['apiBase', 'apiKey', 'apiKeyBase'];
++  const keys: (keyof SessionSettings)[] = [];
+   if (id === 'audio-duplex')
+     keys.push(
+       'preset',
+@@ -247,7 +247,6 @@ export function persistedSettings(id: CaseId, s: SessionSettings): Partial<Sessi
+       'binaryDecision',
+       'speakThreshold',
+       'systemPrompt',
+-      'recordSession',
+       'fileTarget',
+       'fileTrim',
+       'micTarget',
+diff --git a/app/playground/shared/session/types.ts b/app/playground/shared/session/types.ts
+index 2a54aaef89e5a58003b5adc22482c63ef6609a53..4f60aa47ee4c079e9fc8a976247ae3de4d994b92 100644
+--- a/app/playground/shared/session/types.ts
++++ b/app/playground/shared/session/types.ts
+@@ -57,6 +57,10 @@ export interface ContextSettings {
+ }
+ export type ContextModes = Record<SessionMode, ContextSettings>;
+ export interface SessionSettings {
++  localGeneration?: import('./local').Generation;
++  localThink?: boolean;
++  localProactive?: boolean;
++  localVolume?: number;
+   mcpPresetIds?: string[];
+   /** 高级选项的四模式上下文设置；确认后下一次会话使用。 */
+   contextModes?: ContextModes;
+diff --git a/app/playground/shared/ui/DeveloperPanel.tsx b/app/playground/shared/ui/DeveloperPanel.tsx
+index 2e3683a1d5b4d3a92027c8bb57b29c0145b5f794..03942d3843f78908c5fe757a19fda6884346a827 100644
+--- a/app/playground/shared/ui/DeveloperPanel.tsx
++++ b/app/playground/shared/ui/DeveloperPanel.tsx
+@@ -17,18 +17,10 @@ import {
+   promptMode,
+   type PromptMode,
+ } from '../session/options';
+-import { withVideoSlot } from '../../../shared/core/system-prefixes.js';
+-import { loadToolSettings, saveToolSettings } from '../../../uicard/web/tool-settings.js';
+-import { ToolSettings } from '../../uicard/ToolSettings';
++import { localPrefix, type Generation } from '../session/local';
+ import { DesignIcon } from './DesignIcon';
+ import { Field, IconButton, Section, Toggle } from './controls';
+ import { t } from '../i18n';
+-import {
+-  connectionPatch,
+-} from '../session/connections';
+-import { apiTarget } from '../session/urls';
+-import { DEFAULT_SPEED_PROBE_URL, resolveSpeedProbeUrl } from '../network/probe';
+-
+ /** 主入口的四种模式，按高级选项里的显示顺序。 */
+ const PROMPT_MODES: { key: PromptMode; label: () => string }[] = [
+   { key: 'tools', label: () => t('工具开 · 无画面') },
+@@ -102,7 +94,7 @@ export function DeveloperPanel({
+   const preset = presetText(settings.systemDefaults);
+   // 面板里的改动先存在草稿里，点「确认」才交出去；关掉面板或换模式就作废。
+   const [draft, setDraft] = useState<Partial<SessionSettings>>({});
+-  const [delays, setDelays] = useState<Record<string, number> | null>(null);
++
+   const fallbackMode: PromptMode = promptMode(
+     false,
+     Boolean(controller.definition.video || settings.fcVideo),
+@@ -113,7 +105,7 @@ export function DeveloperPanel({
+   const pick = <K extends keyof SessionSettings>(key: K): SessionSettings[K] =>
+     key in draft ? (draft[key] as SessionSettings[K]) : settings[key];
+   const edit = (patch: Partial<SessionSettings>) => setDraft((value) => ({ ...value, ...patch }));
+-  const connection = { ...settings, ...draft };
++
+   const wantsVideo = controller.definition.video || (controller.definition.protocol === 'fc' && pick('fcVideo'));
+   const file = wantsVideo && pick('inputMode') === 'file' ? pick('inputFile') : undefined;
+   const draftFileSize = useVideoFileSize(file !== settings.inputFile ? file : undefined);
+@@ -126,33 +118,34 @@ export function DeveloperPanel({
+   const fixedCameraSize = settings.cameraVga && settings.videoSource !== 'screen';
+   const fixedSize = !negotiateSlices || settings.lockVideoResolution !== false || fixedCameraSize
+     ? availableSize : null;
+-  const editConnection = (patch: Partial<SessionSettings>) => edit(connectionPatch(connection, patch));
+-  const speedProbeUrl = pick('speedProbeUrl') ?? DEFAULT_SPEED_PROBE_URL;
+-  let probeValidationError = '';
+-  try {
+-    const candidate = resolveSpeedProbeUrl(speedProbeUrl);
+-    if (location.protocol === 'https:' && candidate.protocol !== 'wss:')
+-      probeValidationError = t('HTTPS 页面只能连接 wss:// 测速探针。');
+-  } catch {
+-    probeValidationError = t('请填写 wss:// 地址，或以 / 开头的同源 WebSocket 路径。');
+-  }
+-  let connectionValidationError = '';
+-  try { apiTarget(pick('apiBase')); } catch (error) { connectionValidationError = error instanceof Error ? error.message : String(error); }
+-  const validationError = probeValidationError || connectionValidationError;
+-  const dirty = Boolean(Object.keys(draft).length) || delays !== null;
++  const generation = pick('localGeneration') ?? {};
++  const setGeneration = (next: Generation) => edit({localGeneration:next});
++  const numeric = (key: 'temperature'|'top_k'|'top_p'|'seed', label: string, min: number, max: number, step: number) => (
++    <Field label={label}><input aria-label={label} type="number" min={min} max={max} step={step}
++      placeholder={t('引擎默认')} disabled={busy}
++      value={generation[key] ?? ''}
++      onChange={e=>{
++        const next = {...generation};
++        if (!e.target.value) delete next[key]; else next[key] = e.target.valueAsNumber;
++        setGeneration(next);
++      }} /></Field>
++  );
++  const valid = (v:number|undefined, min:number, max:number, integer=false) =>
++    v===undefined || (v>=min && v<=max && (!integer || Number.isInteger(v)));
++  const validationError = !valid(generation.seed,0,2147483647,true) || !valid(generation.temperature,0,2)
++    || !valid(generation.top_k,1,1000,true) || !valid(generation.top_p,0.01,1) ? t('请检查采样参数的取值范围。') : '';
++  const dirty = Boolean(Object.keys(draft).length);
+   const confirm = () => {
+     if (validationError || negotiatingSlices) return;
+-    if (delays) saveToolSettings(delays);
+     if (Object.keys(draft).length) onSettings(draft);
+     setDraft({});
+-    setDelays(null);
+   };
+   // 四种模式各自要显示的预设原文：开画面的前缀多一句画面说明，关工具的只有一段。
+   const presetOf = (key: PromptMode) =>
+     key === 'tools'
+-      ? { prefix: preset.prefix, task: preset.task }
++      ? { prefix: localPrefix(pick('localThink') !== false, false), task: preset.task }
+       : key === 'toolsVideo'
+-        ? { prefix: withVideoSlot(preset.prefix), task: preset.task }
++        ? { prefix: localPrefix(pick('localThink') !== false, true), task: preset.task }
+         : { text: key === 'plain' ? plainPrompts?.plain || '' : plainPrompts?.plainVideo || '' };
+   const fields = PROMPT_FIELDS[mode];
+   const shown = presetOf(mode);
+@@ -186,7 +179,39 @@ export function DeveloperPanel({
+       </header>
+       {mcpOpen && <McpSettings presetIds={settings.mcpPresetIds ?? []} onClose={() => setMcpOpen(false)} />}
+       <div className="developer-scroll">
+-        <Section title={t('本次会话信息')} open>
++        <Section title={t('本机互动')} open>
++          <Toggle label={t('主动提醒')} checked={Boolean(pick('localProactive'))} disabled={busy}
++            onChange={localProactive=>edit({localProactive})}/>
++          <p className="field-hint">{t('通过系统提示邀请模型主动追问，或提醒画面中的重要变化。')}</p>
++          <Toggle label={t('允许思考 · FC')} checked={pick('localThink') !== false}
++            disabled={busy || controller.definition.protocol !== 'fc'}
++            onChange={localThink=>edit({localThink})}/>
++          <p className="field-hint">{t('使用官方双工前缀。自定义前缀优先。工具包括本机时间和计算器。')}</p>
++          <Field label={t('回复音量')} hint={Math.round((settings.localVolume ?? 1)*100)+'%'}>
++            <input type="range" aria-label={t('回复音量')} min={0} max={100} step={1}
++              value={Math.round((settings.localVolume ?? 1)*100)}
++              onChange={event=>onSettings({localVolume:event.target.valueAsNumber/100})}/>
++          </Field>
++        </Section>
++        <Section title={t('生成参数')} open>
++          <div role="group" className="local-modes" aria-label={t('解码模式')}>
++            {([['',t('默认')],['greedy',t('贪心')],['sampling',t('采样')]] as const).map(([mode,label])=>
++              <button type="button" key={mode} disabled={busy} aria-pressed={(generation.decode_mode ?? '')===mode}
++                onClick={()=>setGeneration(mode==='sampling'?{...generation,decode_mode:mode}:mode==='greedy'?{decode_mode:mode}:{})}
++              >{label}</button>)}
++          </div>
++          {generation.decode_mode==='sampling' ? <>
++            <div className="local-numbers">
++              {numeric('temperature','Temperature',0,2,0.01)}
++              {numeric('top_p','Top P',0.01,1,0.01)}
++              {numeric('top_k','Top K',1,1000,1)}
++              {numeric('seed',t('随机种子'),0,2147483647,1)}
++            </div>
++            <p className="field-hint">{t('温度 0–2，Top P 0.01–1，Top K 1–1000。留空沿用引擎值。')}</p>
++          </> : <p className="field-hint">{t('默认沿用引擎设置。选择采样后可调温度、Top P、Top K 和随机种子。')}</p>}
++          {validationError&&<p role="alert" className="error-banner">{validationError}</p>}
++        </Section>
++        <Section title={t('本次会话信息')}>
+           {(() => {
+             const info = sessionInfo || { sessionId: view.sessionId, traceId: view.traceId };
+             const rows = [
+@@ -226,19 +251,6 @@ export function DeveloperPanel({
+         </Section>
+         {mcpEnabled && <button type="button" className="secondary-button full" disabled={busy}
+           onClick={() => setMcpOpen(true)}>MCP 配置</button>}
+-        <Section title={t('配置预设')} open>
+-          <Field label={t('预设')}>
+-            <select aria-label={t('配置预设')} value={settingsPresetId} disabled={busy}
+-              onChange={(event) => onSettingsPresetIdChange(event.target.value)}>
+-              {presetCatalog.presets.map((preset) => <option key={preset.id} value={preset.id}>{t(preset.label)}</option>)}
+-            </select>
+-          </Field>
+-          <button type="button" className="secondary-button full"
+-            disabled={busy || view.recordingPending || view.configLoading}
+-            onClick={() => { setDraft({}); setDelays(null); onApplySettingsPreset(); }}>
+-            {t('应用预设')}
+-          </button>
+-        </Section>
+         <InputSettings
+           definition={controller.definition}
+           settings={{ ...settings, ...draft }}
+@@ -259,7 +271,6 @@ export function DeveloperPanel({
+           badge={captureSize && pick('showCaptureResolution') !== false
+             ? t('采集分辨率 · {size}', { size: captureSize })
+             : undefined}
+-          open
+         >
+           <Toggle
+             label={t('显示采集分辨率')}
+@@ -319,6 +330,11 @@ export function DeveloperPanel({
+               />
+             </Field>
+           )}
++        </Section>
++        <Section title={t('本机录制')}>
++          <Toggle label={t('录制会话')} checked={pick('recordSession')} disabled={busy}
++            onChange={recordSession=>edit({recordSession})} />
++          <p className="field-hint">{t('挂断后，视频通话的录制会自动下载，语音录制可在这里下载。')}</p>
+           <Toggle
+             label={t('本地录制摄像头')}
+             checked={pick('recordCameraLocally') === true}
+@@ -328,36 +344,17 @@ export function DeveloperPanel({
+           <p className="field-hint">
+             {t('按摄像头实际采集的分辨率录制，会话结束时自动下载无字幕视频。')}
+           </p>
+-          {view.recordingPending && pick('recordCameraLocally') && (
++          {view.recordingPending && (
+             <p className="field-hint">{t('正在完成录制…')}</p>
+           )}
+-          {view.cameraRecordingFilename && (
+-            <a className="secondary-button full" href={view.recordingUrl} download={view.cameraRecordingFilename}>
++          {view.recordingUrl && (
++            <a className="secondary-button full" href={view.recordingUrl}
++              download={view.cameraRecordingFilename || ('o5-' + (view.recordingSessionId || 'session') + '.' + controller.recordingExtension)}>
+               {t('下载会话录制')}
+             </a>
+           )}
+         </Section>
+-        <Section title={t('API')} open>
+-          <Field label={t('API 地址')}>
+-            <input
+-              type="text"
+-              value={pick('apiBase')}
+-              placeholder={t('https://host:port/e/端点名')}
+-              disabled={busy}
+-              onChange={(e) => editConnection({ apiBase: e.target.value })}
+-            />
+-          </Field>
+-          <p className="field-hint">
+-            {t('可以填服务地址、端点（…/e/端点名）或完整 API 地址。')}
+-          </p>
+-          <Field label={t('API Key')}>
+-            <input type="password" autoComplete="off" value={pick('apiKey') || ''}
+-              placeholder={t('保存到当前浏览器设置')} disabled={busy}
+-              onChange={(e) => editConnection({ apiKey: e.target.value })} />
+-          </Field>
+-          <p className="field-hint">{t('Key 只保存在当前浏览器设置中，并绑定到填写时的 API 地址。')}</p>
+-        </Section>
+-        <Section title={t('视频理解')} open>
++        <Section title={t('视频理解')}>
+           <Toggle
+             label={t('锁定采集分辨率')}
+             checked={settings.lockVideoResolution !== false || fixedCameraSize}
+@@ -387,17 +384,7 @@ export function DeveloperPanel({
+           </Field>
+           <p className="field-hint">{t('锁定时按当前尺寸限制切片数。解锁后，切换档位会尝试协商采集尺寸。')}</p>
+         </Section>
+-        <Section title={t('调试对话 Unit')} open>
+-          <Toggle
+-            label={t('启用调试对话Unit')}
+-            checked={pick('debugSidePanel') === true}
+-            onChange={(debugSidePanel) => edit({ debugSidePanel })}
+-          />
+-          <p className="field-hint">
+-            {t('打开后在页面右侧显示「对话 / Unit」面板：对话是整理过的文字记录，Unit 是模型每一秒的原始输出；关闭则隐藏。')}
+-          </p>
+-        </Section>
+-        <Section title={t('播放缓冲')} open>
++        <Section title={t('播放缓冲')}>
+           <Field label={t('播放预缓冲 · ms')}>
+             <input
+               type="number"
+@@ -457,7 +444,7 @@ export function DeveloperPanel({
+             </p>
+           </Section>
+         )}
+-        <Section title={t('系统提示')} open>
++        <Section title={t('系统提示')}>
+           <div className="prompt-modes" role="tablist" aria-label={t('选择模式')}>
+             {MODES.map(({ key, label }) => (
+               <button
+@@ -509,35 +496,6 @@ export function DeveloperPanel({
+             </button>
+           )}
+         </Section>
+-        {fcAllowed && (
+-          <Section title={t('工具最短返回时间')} open>
+-            <ToolSettings value={delays || loadToolSettings()} onChange={(next) => setDelays(next)} />
+-            {!settings.systemTextActive && (
+-              <p className="field-hint">{t('只对主页面开着工具时的交互卡片生效。')}</p>
+-            )}
+-          </Section>
+-        )}
+-        <Section title={t('测速探针')} open>
+-          <Field label={t('测速探针地址')}>
+-            <input
+-              type="url"
+-              value={speedProbeUrl}
+-              placeholder={DEFAULT_SPEED_PROBE_URL}
+-              disabled={busy}
+-              onChange={(e) => edit({ speedProbeUrl: e.target.value })}
+-            />
+-          </Field>
+-          {probeValidationError && (
+-            <p role="alert" className="error-banner">
+-              {probeValidationError}
+-            </p>
+-          )}
+-          <p className="field-hint">
+-            {t(
+-              '可以填写 /speed-probe 这样的同源路径，或完整的 wss:// 地址。只影响右上角的网络红黄绿状态，不影响会话 API；确认后会立即连接新地址。',
+-            )}
+-          </p>
+-        </Section>
+         {controller.networkTrace && (
+           <Section title={t('网络诊断')} open>
+             <p className="field-hint">
+@@ -562,7 +520,7 @@ export function DeveloperPanel({
+           disabled={!dirty}
+           onClick={() => {
+             setDraft({});
+-            setDelays(null);
++
+           }}
+         >
+           {t('放弃修改')}
+diff --git a/app/playground/shared/ui/SessionCadenceBoard.tsx b/app/playground/shared/ui/SessionCadenceBoard.tsx
+index 0c4e1fd6885845b987a951bf06227814c7555d21..01534757e94f4c7bf5fff527cf5752b0294a4b0a 100644
+--- a/app/playground/shared/ui/SessionCadenceBoard.tsx
++++ b/app/playground/shared/ui/SessionCadenceBoard.tsx
+@@ -32,7 +32,7 @@ function CadencePlot({ events, expanded, compact = false, compactScale = 1 / 15
+   // The header strip is intentionally denser; the maximized view keeps the
+   // original scale so long delays remain easy to inspect.
+   const pixelsPerMs = compact ? PIXELS_PER_MS * Math.max(0.01, Math.min(1, compactScale)) : PIXELS_PER_MS;
+-  const width = Math.max(760, Math.min(300_000, duration * pixelsPerMs + LABEL_WIDTH + 12));
++  const width = Math.max(compact ? 134 : 760, Math.min(300_000, duration * pixelsPerMs + LABEL_WIDTH + 12));
+   const visible = ordered.filter((event) => event.at >= start - 1 && event.at <= end + 1);
+   const ticks = [];
+   const tickStep = duration <= 15_000 ? 2_000 : duration <= 60_000 ? 5_000 : 10_000;
+@@ -45,7 +45,7 @@ function CadencePlot({ events, expanded, compact = false, compactScale = 1 / 15
+ 
+   return (
+     <div className={`session-cadence-scroll ${expanded ? 'expanded' : ''}`} ref={scroll}>
+-      <div className="session-cadence-plot" style={{ width }}>
++      <div className="session-cadence-plot" style={compact ? { minWidth: 'max(100%, ' + width + 'px)' } : { width }}>
+         <div className="session-cadence-axis" aria-hidden="true">
+           {ticks.map((at) => (
+             <span key={at} style={{ left: LABEL_WIDTH + (at - start) * pixelsPerMs }}>
+diff --git a/app/playground/shared/ui/Transcript.tsx b/app/playground/shared/ui/Transcript.tsx
+index 151cd11e8b44d59f133bce738d152cd4918af482..06c8961a4d6c26104a756ee5e2d94b02940f8f87 100644
+--- a/app/playground/shared/ui/Transcript.tsx
++++ b/app/playground/shared/ui/Transcript.tsx
+@@ -22,6 +22,8 @@ export function toolLabel(item: ToolItem): { icon: LucideIcon; text: string } {
+   const args = item.args || {};
+   const value = (key: string) => (typeof args[key] === 'string' ? args[key].trim() : '');
+   switch (item.name) {
++    case 'calculator': return {icon: Wrench, text: t('计算器') + ' · ' + value('expression')};
++    case 'get_current_time': return {icon: Wrench, text:t('查询本机时间')};
+     case 'tavily_search':
+     case 'serp_google_search':
+       return {
+@@ -69,7 +71,7 @@ function errorText(item: ToolItem) {
+ function ToolRow({ item, onFocusCard }: { item: ToolItem; onFocusCard?: (id: string) => void }) {
+   const { icon: Icon, text } = toolLabel(item);
+   const pending = item.status === 'calling' || item.status === 'running';
+-  const clickable = item.name === 'show_card' && item.status === 'done' && onFocusCard;
++  const clickable = ['calculator','get_current_time','show_card'].includes(item.name) && item.status === 'done' && onFocusCard;
+   const body = (
+     <>
+       <Icon size={14} className="tl-tool-icon" />
+diff --git a/app/playground/vite.config.ts b/app/playground/vite.config.ts
+index a79c7107d759050eeb8d12610268f6060746aa59..19002f7191d317539d98d4277ccfe170ca4bf25a 100644
+--- a/app/playground/vite.config.ts
++++ b/app/playground/vite.config.ts
+@@ -141,6 +141,8 @@ export default defineConfig(({ mode }) => {
+     },
+     preview: { port: 5186, strictPort: true, https },
+     build: {
++      // AudioWorklet modules must load as same-origin files under the local CSP.
++      assetsInlineLimit: (path) => path.endsWith('-processor.js') ? false : undefined,
+       target: 'es2022',
+       chunkSizeWarningLimit: 700,
+       rollupOptions: {
+diff --git a/app/shared/core/audio-player.js b/app/shared/core/audio-player.js
+index 9f08ec093b99ca8a30806101f26964ddf4f7bfde..e0a8d60035daca99e9bc34a437cefbe18be70b24 100644
+--- a/app/shared/core/audio-player.js
++++ b/app/shared/core/audio-player.js
+@@ -69,6 +69,11 @@ export class AudioPlayer {
+         this.onRawAudio = null;
+     }
+ 
++    setOutputVolume(volume) {
++        if (!this._volume) return;
++        this._volume.gain.setTargetAtTime(Math.min(1,Math.max(0,volume)),this._ctx.currentTime,0.008);
++    }
++
+     async startRenderedRecording() {
+         if (!this._ctx || this._renderRecorder) return;
+         if (typeof MediaRecorder === 'undefined' || typeof MediaStream === 'undefined') {
+@@ -173,6 +178,8 @@ export class AudioPlayer {
+         if (!this._ctx || this._ctx.state === 'closed') {
+             this._ctx = unlocked && unlocked.state !== 'closed' ? unlocked : new AudioContext();
+             this._outputSR = this._ctx.sampleRate;
++            this._volume = this._ctx.createGain();
++            this._volume.connect(this._ctx.destination);
+             this._contextId = crypto.randomUUID();
+             const context = this._ctx;
+             const contextId = this._contextId;
+@@ -216,7 +223,7 @@ export class AudioPlayer {
+ 
+         const draining = this._playing && this._ctx && this._nextTime > this._ctx.currentTime;
+         if (draining) {
+-            this._startAheadMonitor();  // endTurn stopped it
++            this._startAheadMonitor();
+         } else {
+             this._playing = false;
+             this._pendingChunks = [];
+@@ -238,13 +245,15 @@ export class AudioPlayer {
+         if (!base64Data || !this._ctx) return;
+         const t0 = performance.now();
+ 
+-        const binary = atob(base64Data);
+-        const len = binary.length;
+-        const bytes = new Uint8Array(len);
+-        for (let i = 0; i < len; i += 1024) {
+-            const end = Math.min(i + 1024, len);
+-            for (let j = i; j < end; j++) bytes[j] = binary.charCodeAt(j);
++        let bytes;
++        if (Uint8Array.fromBase64) {
++            bytes = Uint8Array.fromBase64(base64Data);
++        } else {
++            const binary = atob(base64Data);
++            bytes = new Uint8Array(binary.length);
++            for (let i = 0; i < binary.length; ++i) bytes[i] = binary.charCodeAt(i);
+         }
++        const len = bytes.length;
+         const samples = new Float32Array(bytes.buffer);
+         if (samples.length === 0) return;
+ 
+@@ -295,7 +304,7 @@ export class AudioPlayer {
+             this._startPlayback();
+         }
+         this._turnActive = false;
+-        this._stopAheadMonitor();
++        if (!this._playing) this._stopAheadMonitor();
+         const ahead = this._playing
+             ? ((this._nextTime - this._ctx.currentTime) * 1000).toFixed(0)
+             : '0';
+@@ -328,7 +337,7 @@ export class AudioPlayer {
+         buffer.getChannelData(0).set(samples);
+         const source = this._ctx.createBufferSource();
+         source.buffer = buffer;
+-        source.connect(this._ctx.destination);
++        source.connect(this._volume);
+         if (this._renderDestination) source.connect(this._renderDestination);
+ 
+         const now = this._ctx.currentTime;
+@@ -409,6 +418,7 @@ export class AudioPlayer {
+             const ahead = (this._nextTime - this._ctx.currentTime) * 1000;
+             this._lastAheadMs = Math.max(0, ahead);
+             this._emitMetrics();
++            if (!this._turnActive && ahead <= 0) this._stopAheadMonitor();
+         }, 200);
+     }
+ 
+@@ -443,6 +453,8 @@ export class AudioPlayer {
+         this._stopAllSources('interrupt');
+         this._nextTime = 0;
+         this._turnActive = false;
++        this._lastAheadMs = 0;
++        this._emitMetrics();
+     }
+ 
+     /** Stop all playback immediately (public API) */
+diff --git a/app/shared/core/i18n-en.js b/app/shared/core/i18n-en.js
+index 1367d09e1e4b421caaff4aad7800d0b27b7b80e3..4e318c8139aaddf67d74ef47b0e1a47278233920 100644
+--- a/app/shared/core/i18n-en.js
++++ b/app/shared/core/i18n-en.js
+@@ -3,6 +3,100 @@
+ // 工具描述、系统提示词不在这里：那些给模型看的文字由各自的预设决定。
+ 
+ export const EN = {
++  "挂断后，视频通话的录制会自动下载，语音录制可在这里下载。": "Video recordings download automatically at hang-up. Download voice recordings here.",
++  "可以直接插话，或点击「打断」停止播报。麦克风按钮可以暂时闭麦。切换工具或画面会新开会话。": "Talk over a reply or press Interrupt. Use the microphone button to mute. Switching tools or video starts a new session.",
++  "通话结束后可在左侧单独提问。可粘贴或拖入一张图片，⌘ Enter 发送。": "After a call, open Text and images on the left. Paste or drop an image and press ⌘ Enter.",
++  "本机模型正在处理另一段会话。请先结束该会话，再重试。": "The local model is busy. End the other session and try again.",
++  "本机模型未接受这次输入，请核对画面来源和参数。": "The local model rejected the input. Check the video source and settings.",
++  "主动交流与思考": "Proactive replies and thinking",
++  "高级选项里可以开启主动提醒。工具 FC 开启时支持原生思考，点击顶栏的「推理记录」可查看模型发出的思考和工具事件。": "Enable proactive replies in Advanced options. With FC enabled, open the inference log to inspect thinking and tool events emitted by the local model.",
++  "开启「工具 FC」后，可以问现在几点，或让它算一下 37 乘 19。点视频旁的箭头，在摄像头和共享屏幕之间选择。": "With FC enabled, ask for the time or the product of 37 and 19. Use the arrow next to video to choose your camera or screen.",
++  "屏幕共享 · 仅麦克风": "Screen · mic only",
++  "正在调用本机工具": "Running a local tool",
++  "试着问「现在几点」": "Try asking what time it is",
++  "工具 FC": "Tools · FC",
++  "打断": "Interrupt",
++  "打断并继续聆听": "Interrupt and continue listening",
++  "文件在本机按实时节奏播放。": "The local file will play in real time.",
++  "已开启主动提醒，随时可以插话。": "Proactive replies are on. You can interrupt at any time.",
++  "推理记录": "Inference log",
++  "文字与图片": "Text and images",
++  "请先结束通话。": "End the call first.",
++  "刷新页面后清空本次记录。": "Reloading clears session history.",
++  "请在浏览器的网站设置和 macOS「隐私与安全性」中允许使用相应的麦克风、摄像头或屏幕录制权限。": "Allow microphone, camera or screen recording in the browser and macOS Privacy & Security settings.",
++  "引擎默认": "Engine default",
++  "请检查采样参数的取值范围。": "Check the sampling ranges.",
++  "本机互动": "Local interaction",
++  "主动提醒": "Proactive replies",
++  "通过系统提示邀请模型主动追问，或提醒画面中的重要变化。": "The system prompt asks for helpful follow-ups or observations about important changes.",
++  "允许思考 · FC": "Allow thinking · FC",
++  "使用官方双工前缀。自定义前缀优先。工具包括本机时间和计算器。": "Uses the official duplex prefix unless you set one. Local tools provide the clock and calculator.",
++  "回复音量": "Reply volume",
++  "生成参数": "Generation",
++  "解码模式": "Decoding mode",
++  "默认": "Default",
++  "贪心": "Greedy",
++  "采样": "Sampling",
++  "随机种子": "Seed",
++  "温度 0–2，Top P 0.01–1，Top K 1–1000。留空沿用引擎值。": "Temperature 0–2, Top P 0.01–1, Top K 1–1000. Blank values use engine defaults.",
++  "默认沿用引擎设置。选择采样后可调温度、Top P、Top K 和随机种子。": "Use engine defaults or choose sampling to set temperature, Top P, Top K and seed.",
++  "本机录制": "Local recording",
++  "录制文件仅保留在当前页面，挂断后可下载。": "Recordings stay in this tab. Download them after hanging up.",
++  "计算器": "Calculator",
++  "查询本机时间": "Check local time",
++  "请选择 PNG 或 JPEG 图片。": "Choose a PNG or JPEG image.",
++  "图片无法读取。": "The image could not be read.",
++  "请描述这张图片。": "Please describe this image.",
++  "连接本机推理服务超时。": "The local inference connection timed out.",
++  "正在结束": "Closing",
++  "收到无法读取的服务响应。": "The server returned an unreadable response.",
++  "正在生成": "Generating",
++  "本轮没有返回答案。可增大输出上限后重试。": "No answer was returned. Try a larger output limit.",
++  "推理失败。": "Inference failed.",
++  "无法连接本机推理服务，请检查启动窗口。": "Cannot connect to the local engine. Check the launcher.",
++  "本机推理连接已断开，请重试。": "The local engine disconnected. Try again.",
++  "无法写入剪贴板，请选中回答后复制。": "Clipboard unavailable. Select the answer and copy manually.",
++  "每次单独提问，可选一张本机图片。": "Each request is independent. Attach one local image if needed.",
++  "本轮回答": "Response",
++  "本轮图片": "Attached image",
++  "思考过程": "Thinking",
++  "首段": "First chunk",
++  "总耗时": "Total",
++  "重新编辑": "Edit again",
++  "移除图片": "Remove image",
++  "输入问题": "Question",
++  "输入问题，或拖入、粘贴一张图片": "Type a question, drop or paste an image",
++  "选择图片": "Choose image",
++  "添加图片": "Add image",
++  "输出上限": "Token limit",
++  "停止": "Stop",
++  "发送": "Send",
++  "输出上限应为 1 到 16384 的整数。": "Set an integer limit from 1 to 16384.",
++  "清空本轮": "Clear",
++  "切换浅色": "Switch to light",
++  "切换深色": "Switch to dark",
++  "浅色": "Light",
++  "深色": "Dark",
++  "帧耗时，虚线为一秒预算": "Unit times, with a dashed one-second target",
++  "未连接": "Offline",
++  "加载中": "Loading",
++  "推理中": "Active",
++  "已连接": "Ready",
++  "帧耗时": "Unit time",
++  "解码": "Decode",
++  "内存": "Memory",
++  "预填充": "Prefill",
++  "上下文": "Context",
++  "处理帧数": "Units processed",
++  "发送帧数": "Units sent",
++  "回复滞后": "Response lag",
++  "帧": "units",
++  "音频间隙": "Audio gaps",
++  "次": "gaps",
++  "实时性能": "Performance",
++  "请启动本机推理服务。": "Start the local engine.",
++  "最近的帧耗时采样，虚线为一秒预算。": "Recent unit times. The dashed line marks one second.",
++  "每秒刷新。GPU 为整机利用率，内存为引擎占用。音频间隙按浏览器排程记录。缺少样本时显示短横线。": "Updates once a second. GPU is system-wide and memory is engine RSS. Audio gaps are measured from browser scheduling. A dash indicates missing data.",
+   "播放与回复状态": "Playback & response",
+   "正常": "Normal",
+   "Unit 刻度": "Unit timeline",
+diff --git a/app/shared/core/realtime-client.js b/app/shared/core/realtime-client.js
+index a45dbb5623b8668dcf7ab5d2cb21a31d06073648..bc2f2bcc68f566bf670da2b8f6b028b40abed53c 100644
+--- a/app/shared/core/realtime-client.js
++++ b/app/shared/core/realtime-client.js
+@@ -25,10 +25,10 @@ export class FcRealtimeClient {
+       ? this.createTransport(endpoint.toString())
+       : new WebSocket(endpoint.toString(), protocols);
+     this.ws.onmessage = (message) => this._handleMessage(message);
+-    this.ws.onclose = () => {
++    this.ws.onclose = (event) => {
+       this.ready = false;
+       this.trace.record(this.createTransport ? 'rtc_closed' : 'ws_closed');
+-      this.onStatus?.('WebSocket closed');
++      this.onStatus?.('WebSocket closed', event?.code);
+     };
+     await new Promise((resolve, reject) => {
+       if (this.createTransport) this.ws.addEventListener('close', () => reject(new Error('WebRTC connection closed')), { once: true });
+@@ -36,11 +36,15 @@ export class FcRealtimeClient {
+       this.ws.onerror = (error) => reject(
+         this.createTransport && error instanceof Error
+           ? error
+-          : new Error('WebSocket connection failed; check the API address and Key'),
++          : new Error('无法连接本机推理服务，请检查启动窗口。'),
+       );
+     });
+   }
+ 
++  interrupt() {
++    if (this.ready) this._send({type: 'input.interrupt'});
++  }
++
+   initSession(payload) {
+     this._send({ type: 'session.init', payload });
+   }
+diff --git a/app/shared/duplex/lib/capture-processor.js b/app/shared/duplex/lib/capture-processor.js
+index 01711f74f18a77ea7f7f4a275ba25330a7aabcad..1183a98e28db8c58ddb97a43da136d4aaa651541 100644
+--- a/app/shared/duplex/lib/capture-processor.js
++++ b/app/shared/duplex/lib/capture-processor.js
+@@ -17,24 +17,25 @@ class CaptureProcessor extends AudioWorkletProcessor {
+     constructor(options) {
+         super();
+         this._chunkSize = options.processorOptions?.chunkSize || 16000;
+-        this._buffer = new Float32Array(0);
++        this._buffer = new Float32Array(this._chunkSize);
++        this._used = 0;
+         this._active = false;
+ 
+         this.port.onmessage = (e) => {
+             const { command } = e.data;
+             if (command === 'start') {
+                 this._active = true;
+-                this._buffer = new Float32Array(0);
++                this._used = 0;
+             } else if (command === 'stop') {
+-                if (this._buffer.length > 0) {
+-                    const remaining = this._buffer.slice(0);
++                if (this._used > 0) {
++                    const remaining = this._buffer.slice(0, this._used);
+                     this.port.postMessage(
+                         { type: 'chunk', audio: remaining, final: true },
+                         [remaining.buffer]
+                     );
+                 }
+                 this._active = false;
+-                this._buffer = new Float32Array(0);
++                this._used = 0;
+             }
+         };
+     }
+@@ -52,17 +53,20 @@ class CaptureProcessor extends AudioWorkletProcessor {
+             return true;
+         }
+ 
+-        // Accumulate input samples
+-        const newBuf = new Float32Array(this._buffer.length + input.length);
+-        newBuf.set(this._buffer);
+-        newBuf.set(input, this._buffer.length);
+-        this._buffer = newBuf;
+-
+-        // Emit full chunks
+-        while (this._buffer.length >= this._chunkSize) {
+-            const chunk = this._buffer.slice(0, this._chunkSize);
+-            this._buffer = this._buffer.slice(this._chunkSize);
+-            this.port.postMessage({ type: 'chunk', audio: chunk }, [chunk.buffer]);
++        // Reuse the fixed-size accumulator used by the upstream native processor.
++        // Full chunks move to the main thread without a second PCM copy.
++        let offset = 0;
++        while (offset < input.length) {
++            const take = Math.min(input.length - offset, this._chunkSize - this._used);
++            this._buffer.set(take === input.length ? input : input.subarray(offset, offset + take), this._used);
++            this._used += take;
++            offset += take;
++            if (this._used === this._chunkSize) {
++                const chunk = this._buffer;
++                this.port.postMessage({ type: 'chunk', audio: chunk }, [chunk.buffer]);
++                this._buffer = new Float32Array(this._chunkSize);
++                this._used = 0;
++            }
+         }
+ 
+         return true;
+diff --git a/app/shared/duplex/lib/realtime-session.js b/app/shared/duplex/lib/realtime-session.js
+index 303c2744dc359b4d25fdf730d9c3786b2180e1cf..622215fe4f35f7dec9b43b7632b5dafb8b2b118d 100644
+--- a/app/shared/duplex/lib/realtime-session.js
++++ b/app/shared/duplex/lib/realtime-session.js
+@@ -264,9 +264,9 @@ export class RealtimeSession {
+                 this._handleMessage(msg, traceFrameSeq);
+             };
+             const startedSocket = this.ws;
+-            this.ws.onclose = () => {
++            this.ws.onclose = (event) => {
+                 if (this.ws !== startedSocket || !this._started) return;
+-                this.onSystemLog('Connection ended; the session could not be restored.');
++                this.onSystemLog('Connection ended (' + (event?.code ?? '') + '); the session could not be restored.');
+                 this.cleanup();
+                 this.onMetrics({ type: 'state', connectionState: 'failed' });
+             };
+@@ -362,6 +362,13 @@ export class RealtimeSession {
+         this.onMetrics({ type: 'result', chunksSent: this.chunksSent });
+     }
+ 
++    interrupt() {
++        if (!this.ws || this.ws.readyState !== WebSocket.OPEN) return;
++        const msg = { type: 'input.interrupt' };
++        this._recordSend(JSON.stringify(msg), msg);
++        this._logProtoEvent('client', msg.type, 'interrupt', msg);
++    }
++
+     toggleForceListen() {
+         if (!this.ws || this.ws.readyState !== WebSocket.OPEN) return;
+         this.forceListenActive = !this.forceListenActive;
+@@ -476,8 +483,16 @@ export class RealtimeSession {
+ 
+     _handleMessage(msg, traceFrameSeq) {
+         const type = msg.type || '';
++        // llama.cpp-omni includes the ordinary unit's 1-based sequence in response_id.
++        const sequence = !Number.isInteger(msg.unit_index) && /_resp_(\d+)$/.exec(msg.response_id || '');
++        if (sequence && Number(sequence[1]) > 0) {
++            msg = { ...msg, unit_index: Number(sequence[1])-1, input_id: msg.input_id || 'input_'+sequence[1] };
++        }
+ 
+         switch (type) {
++            case 'response.interrupted':
++                this._logProtoEvent('server', type, 'interrupt', msg);
++                break;
+             case 'response.unit.started':
+                 this._logProtoEvent('server', 'response.unit.started',
+                     `unit=${msg.unit_index}`, msg);
+@@ -616,7 +631,7 @@ export class RealtimeSession {
+         this._lastListenTime = recvTime;
+         this._wasListening = true;
+ 
+-        if (this.onPlaybackResult) this.onPlaybackResult({ endTurn: true });
++        if (this.onPlaybackResult) this.onPlaybackResult({ endTurn: true, metadata: { unitIndex: msg.unit_index } });
+         else if (this.audioPlayer.turnActive) this.audioPlayer.endTurn();
+ 
+         const result = {
+diff --git a/app/uicard/web/quick-settings.js b/app/uicard/web/quick-settings.js
+index 2fd8fab33562435e49edfaaf81abee9cea12ae9c..2bdefe927b5482c57ea77b999c7aa01d00f260f6 100644
+--- a/app/uicard/web/quick-settings.js
++++ b/app/uicard/web/quick-settings.js
+@@ -1,9 +1,9 @@
+ // uicard 的 preset：system 取自场景预设（后端 defaults 给出任务正文与工具），
+-// 这里在最前拼上统一前缀：中文使用 no-think + 填充句，英文使用英文 no-think + 填充句。
++// 默认使用官方允许思考的前缀，发起会话时可切回 no-think。
+ // 英文 preset 的正文和工具说明由场景服务提供英文版本。
+ 
+ import { buildPrependedSetting } from '../../shared/core/quick-settings.js';
+-import { SYSTEM_PREFIX_EN_NO_THINK, SYSTEM_PREFIX_ZH_NO_THINK } from '../../shared/core/system-prefixes.js';
++import { SYSTEM_PREFIX_EN_GENERAL, SYSTEM_PREFIX_ZH_THINK } from '../../shared/core/system-prefixes.js';
+ import { getLang } from '../../shared/core/i18n.js';
+ 
+ export const PRESET_UICARD = 'uicard';
+@@ -15,8 +15,8 @@ export const PRESET_OPTIONS = [
+ ];
+ 
+ const PRESET_PREFIX = {
+-  [PRESET_UICARD]: SYSTEM_PREFIX_ZH_NO_THINK,
+-  [PRESET_UICARD_EN]: SYSTEM_PREFIX_EN_NO_THINK,
++  [PRESET_UICARD]: SYSTEM_PREFIX_ZH_THINK,
++  [PRESET_UICARD_EN]: SYSTEM_PREFIX_EN_GENERAL,
+ };
+ 
+ /** 当前页面语言对应的默认 preset。 */
+diff --git a/app/uicard/web/scene.js b/app/uicard/web/scene.js
+index 81d55c59739b9eec4bd06495d7e0a05e902ac42b..5299743e13066725903b37297bd2f70f03307101 100644
+--- a/app/uicard/web/scene.js
++++ b/app/uicard/web/scene.js
+@@ -1,20 +1,9 @@
+-// UI Card 场景：卡片区（最新一张 + 本会话展示过的卡片）。
+-//
+-//   模型 tool_call → POST tools/execute（后端真调高德 / Tavily）→ content 回灌给模型
+-//                                                                    → cards 登记进注册表（模型看不到）
+-//   show_card({card_id}) → 按编号从注册表取出工具拼好的卡片画出来；查不到就如实回错误
+-//   show_card({card})    → 画模型自己写的卡片
+-//
+-// 模型说的话、思考、工具调用由页面的文本区统一展示：onToolCallDone 执行完把结果（成败、卡片标题）交回给页面，
+-// 文本区里点某次展示卡片时页面调 focusCard 切过来。
+-// 工具设置（每个工具最短多久返回）在高级选项里改（tool-settings.js），改了下一次工具调用就生效，不用重连。
+-// 工具执行：get_client_location 用浏览器的真实位置（页面一打开就开始定位），天气走实时数据。
+-
++// Local, read-only tool execution with the original UI Card and result event lifecycle.
+ import { escapeHtml } from '../../shared/core/ui-utils.js';
+ import { fitCardText, isWideCard, renderCard, setMapDisplayConfig } from './card-view.js';
+ import { CardRegistry, unknownCardIdMessage } from './card-registry.js';
+ import { mobileCardLabel } from './card-label.js';
+-import { sharedClientLocation } from './client-location.js';
++import { executeLocal } from './local-tools.js';
+ import {
+   PRESET_OPTIONS,
+   buildUiCardQuickSettings,
+@@ -23,7 +12,6 @@ import {
+   unavailablePresets,
+ } from './quick-settings.js';
+ import { restampSegments } from './session-time.js';
+-import { TIMED_TOOLS, loadToolSettings } from './tool-settings.js';
+ import { getLang, t } from '../../shared/core/i18n.js';
+ 
+ // 工具调用开始后先在卡片区放一张骨架屏占位，卡片画出来就换掉。
+@@ -50,8 +38,6 @@ function parseArguments(raw) {
+ 
+ export function createScene({ stageEl, getClient, api, shell }) {
+   const registry = new CardRegistry();
+-  const clientLocation = sharedClientLocation;
+-  clientLocation.onChange = () => el.notice && renderNotice();
+   const state = {
+     defaults: null,
+     presetId: defaultPresetId(),
+@@ -153,8 +139,8 @@ export function createScene({ stageEl, getClient, api, shell }) {
+       el.cardBox = null;
+     } else if (!current) {
+       el.cardSlot.innerHTML = `<div class="uc-empty">
+-          ${t('问问天气、找个地方，信息会变成卡片出现在这里。')}<br/>
+-          ${t('试着说：<em>「今天北京天气怎么样」</em>、<em>「附近有什么好吃的」</em>、<em>「从这儿去机场怎么走」</em>。')}
++          ${t('本机工具的返回结果会显示在这里。')}<br/>
++          ${t('试着说<em>「请用计算器算一下 37 乘 19」</em>。')}
+         </div>`;
+     } else {
+       // 电脑版：清单、选项、数据、地图、天气等画成左右排版的宽卡；手机版画成上下排版的竖卡，其余类型仍是方卡。
+@@ -193,45 +179,14 @@ export function createScene({ stageEl, getClient, api, shell }) {
+ 
+   // ------------------------------------------------------------------ 工具执行
+ 
+-  function toolOptions(name) {
+-    const s = loadToolSettings();
+-    // 只设最短返回时间，不再额外加随机延迟（服务端配置里的延迟也关掉）。
+-    const options = {
+-      lang: getLang(),
+-      weather_live: true,
+-      get_client_location_delay_enabled: false,
+-      amap_weather_delay_enabled: false,
+-    };
+-    for (const { tool } of TIMED_TOOLS) options[`${tool}_min_response_ms`] = Number(s[tool]) || 0;
+-    const base = registry.indexBaseFor(name);
+-    if (base) options.card_index_base = base;
+-    return options;
+-  }
+-
+   function sendToolResult(toolCallId, content) {
+     const client = getClient();
+     if (!client || !toolCallId) return;
+     client.sendToolResult({ toolCallId, content: String(content ?? '') });
+   }
+ 
+-  function executeTool(name, args, toolCallId) {
+-    return registry.runExclusive(async () => {
+-      const options = toolOptions(name);
+-      if (name === 'get_client_location') {
+-        // 拿不到位置时不带，服务端会退回配置里的固定位置。
+-        const position = await clientLocation.snapshot();
+-        if (position) options.client_location = position;
+-      }
+-      const response = await fetch(api.url('tools/execute'), {
+-        method: 'POST',
+-        headers: { 'Content-Type': 'application/json' },
+-        body: JSON.stringify({ name, arguments: args, tool_call_id: toolCallId, options }),
+-      });
+-      const body = await response.json().catch(() => ({}));
+-      if (!response.ok) throw new Error(body.detail || `HTTP ${response.status}`);
+-      registry.register(name, body.cards);
+-      return body;
+-    });
++  function executeTool(name, args) {
++    return executeLocal(name, args, getLang());
+   }
+ 
+   // ------------------------------------------------------------------ 骨架屏
+@@ -306,7 +261,7 @@ export function createScene({ stageEl, getClient, api, shell }) {
+     }
+     let result;
+     try {
+-      result = await executeTool(name, args, toolCallId);
++      result = executeTool(name, args);
+     } catch (error) {
+       const message = String(error?.message || error);
+       result = { content: JSON.stringify({ status: 'error', message }), error: message, elapsed_ms: 0, cards: [] };
+@@ -347,7 +302,7 @@ export function createScene({ stageEl, getClient, api, shell }) {
+     pageTitle: 'MiniCPM-o · UI Card',
+     panelTitle: 'UI Card',
+     panelHint: 'tool result → show_card',
+-    liveStatus: t('对它说「帮我看下北京的天气」试试'),
++    liveStatus: t('试着问「现在几点」'),
+     presetOptions: PRESET_OPTIONS,
+     // 场景随每次新会话重新挂载，这里按挂载时的页面语言选中文或英文 preset。
+     fallbackQuickSetting: defaultPresetId(),
+@@ -362,17 +317,11 @@ export function createScene({ stageEl, getClient, api, shell }) {
+       if (el.notice) renderNotice();
+       return presetTools(defaults, state.presetId);
+     },
+-    /** 点「开始」时马上定位：授权弹窗和连接模型同时进行，不等模型调工具时才卡在弹窗上。 */
+-    requestPermissions(defaults) {
+-      const config = defaults?.uicard_map_display || state.defaults?.uicard_map_display;
+-      if (!clientLocation.precise) clientLocation.start(config);
+-    },
+     prepareSystem(segments) {
+       return restampSegments(segments);
+     },
+     render,
+     reset() {
+-      if (!clientLocation.precise && state.defaults) clientLocation.start(state.defaults.uicard_map_display);
+       registry.reset();
+       state.shown = [];
+       state.current = null;

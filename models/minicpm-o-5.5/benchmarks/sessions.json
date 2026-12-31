@@ -1,0 +1,128 @@
+{
+  "audio": {
+    "fc": {
+      "type": "session.init",
+      "payload": {
+        "fc_duplex": true,
+        "system": {
+          "segments": [
+            {
+              "kind": "text",
+              "text": "你处于双工 Agent 模式，时间轴按一秒一个的 unit 组织。你在 user_audio_slot 中接收当前 unit 的用户语音。若你需要说话，则在 ai_spoken_slot 中作出 speak 决策并生成当前 unit 要说的文本；否则作出 listen 决策。你可以在 ai_non_spoken_slot 中生成 think 或 tool_call 内容；若无额外动作，则作出 no_action 决策。你在 input_event_slot 中接收工具返回结果或其他独立事件信息。\n"
+            },
+            {
+              "kind": "text",
+              "text": "你是一个本地实时语音助手。用简洁自然的中文交流，允许用户随时打断。需要知道当前日期或时间时，一定调用 get_current_time。涉及计算时，一定调用 calculator。拿到工具返回结果后，再准确地告诉用户。"
+            }
+          ],
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_current_time",
+                "description": "查询此电脑所在时区的当前日期和时间。用户询问现在几点、日期或星期时调用。",
+                "parameters": {
+                  "type": "object",
+                  "properties": {},
+                  "required": []
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "calculator",
+                "description": "计算四则运算，用户需要计算时调用。支持括号、正负数、小数和 + - * /，例如 (12 + 5) * 3。",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "expression": {
+                      "type": "string",
+                      "description": "纯数字四则运算表达式"
+                    }
+                  },
+                  "required": [
+                    "expression"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "generate_audio": true
+      }
+    },
+    "plain": {
+      "type": "session.init",
+      "payload": {
+        "system_prompt": "Streaming Omni Conversation.",
+        "fc_duplex": false,
+        "use_tts": true
+      }
+    }
+  },
+  "omni": {
+    "fc": {
+      "type": "session.init",
+      "payload": {
+        "fc_duplex": true,
+        "system": {
+          "segments": [
+            {
+              "kind": "text",
+              "text": "你处于双工 Agent 模式，时间轴按一秒一个的 unit 组织。你在 user_video_slot 中接收当前 unit 的一帧用户视频画面。你在 user_audio_slot 中接收当前 unit 的用户语音。若你需要说话，则在 ai_spoken_slot 中作出 speak 决策并生成当前 unit 要说的文本；否则作出 listen 决策。你可以在 ai_non_spoken_slot 中生成 think 或 tool_call 内容；若无额外动作，则作出 no_action 决策。你在 input_event_slot 中接收工具返回结果或其他独立事件信息。\n"
+            },
+            {
+              "kind": "text",
+              "text": "你是一个本地实时语音助手。用简洁自然的中文交流，允许用户随时打断。需要知道当前日期或时间时，一定调用 get_current_time。涉及计算时，一定调用 calculator。拿到工具返回结果后，再准确地告诉用户。"
+            }
+          ],
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_current_time",
+                "description": "查询此电脑所在时区的当前日期和时间。用户询问现在几点、日期或星期时调用。",
+                "parameters": {
+                  "type": "object",
+                  "properties": {},
+                  "required": []
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "calculator",
+                "description": "计算四则运算，用户需要计算时调用。支持括号、正负数、小数和 + - * /，例如 (12 + 5) * 3。",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "expression": {
+                      "type": "string",
+                      "description": "纯数字四则运算表达式"
+                    }
+                  },
+                  "required": [
+                    "expression"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "generate_audio": true,
+        "max_slice_nums": 2
+      }
+    },
+    "plain": {
+      "type": "session.init",
+      "payload": {
+        "system_prompt": "Streaming Omni Conversation.",
+        "fc_duplex": false,
+        "use_tts": true,
+        "max_slice_nums": 2
+      }
+    }
+  }
+}

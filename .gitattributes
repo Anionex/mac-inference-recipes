@@ -1,0 +1,2 @@
+models/qwen4-35b-a3b/*.patch -text -whitespace
+models/minicpm-o-5.5/**/NotoSansSC-OFL.txt -whitespace

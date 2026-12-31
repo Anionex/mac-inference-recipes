@@ -1,0 +1,12 @@
+{
+  "ggml/src/ggml-metal/ggml-metal-common.cpp": "687613cd422e6c9ecdf3a660621debeb315b6e0969c256beb55ebb172a5552b4",
+  "ggml/src/ggml-metal/ggml-metal-common.h": "29b7b3a90568e62865042393e165a62f2b80f834a1966d1aa7cea55a2290abe0",
+  "ggml/src/ggml-metal/ggml-metal-device.cpp": "62187e1f58c0819115644350ed041e6693baf99aafcb68753d9360a9edb6138c",
+  "ggml/src/ggml-metal/ggml-metal-ops.cpp": "7c15227620abf8d1d05dd31d8a95f8d464e0ce984af10c116dbfac2a1c7bd73b",
+  "ggml/src/ggml-metal/ggml-metal.metal": "91f4294ac89a2e140fe2a3e1fa1cd01164b0193170f09523dbb818a71a972bca",
+  "src/llama-context.cpp": "7d9dfeca91aa38e4f8b6f06dd4c30d870c509d3c6571cbc52c2d95809fb7f93b",
+  "src/llama-context.h": "041003617485b6d14187b08d76bc77a930e4b21b0bc13c295343244295d861cc",
+  "tools/omni/omni.cpp": "468b082aee18157d425f66f1d5eb7560ab38eb73142ecb17366c5a4b506a6784",
+  "tools/omni/omni.h": "e2c77fa66e8d22101f203613d1c348eed312749ac935cb8472189e4807180dd8",
+  "tools/server/ws_handler.cpp": "eef2411120b58c3a5cc96ccbf7e0a37ecbd2985a7f677771e40a94239b4c405c"
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "get_current_time",
+      "description": "查询此电脑所在时区的当前日期和时间。用户询问现在几点、日期或星期时调用。",
+      "parameters": { "type": "object", "properties": {}, "required": [] }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "calculator",
+      "description": "计算四则运算，用户需要计算时调用。支持括号、正负数、小数和 + - * /，例如 (12 + 5) * 3。",
+      "parameters": {
+        "type": "object",
+        "properties": { "expression": { "type": "string", "description": "纯数字四则运算表达式" } },
+        "required": ["expression"]
+      }
+    }
+  }
+]

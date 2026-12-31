@@ -1,0 +1,11 @@
+{
+  "bin": "baseline",
+  "mode": "fc",
+  "profile": "mapped",
+  "threads": 4,
+  "swiglu": "off",
+  "settings": {},
+  "engine_port": 19095,
+  "gateway_port": 8066,
+  "web_port": 9529
+}
