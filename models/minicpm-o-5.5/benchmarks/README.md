@@ -1,6 +1,6 @@
-# MiniCPM-o 5.5 实测与复现
+# MiniCPM-o 5.5 · anionex 的 Mac 实测与复现
 
-[模型配方](../README.md) · [逐题答案和阶段 token](results/m5-pro-48gb/summary.csv) · [分组汇总](results/m5-pro-48gb/aggregates.csv) · [逐帧与发声数据](results/m5-pro-48gb/measurements.json) · [315 行提交延迟](results/m5-pro-48gb/units.csv) · [8 组配对](results/m5-pro-48gb/paired.csv)
+[推理优化与部署](../README.md) · [逐题答案和阶段 token](results/m5-pro-48gb/summary.csv) · [分组汇总](results/m5-pro-48gb/aggregates.csv) · [逐帧与发声数据](results/m5-pro-48gb/measurements.json) · [315 行提交延迟](results/m5-pro-48gb/units.csv) · [8 组配对](results/m5-pro-48gb/paired.csv)
 
 ## 工具开关如何影响实时性
 

@@ -18,7 +18,7 @@ python docs/wikitext2/prepare.py ./weights run/test.parquet run
 
 ## 2. 在 Mac 上导出 Hybrid Q4
 
-使用配方仓库的 Mac Python 环境（MLX 0.32.5，mlx-vlm 0.8.2）。每个分块保存原始精度的完整词表 logits、SHA-256 和 NLL，可断点继续。
+使用本模型目录的 Mac Python 环境（MLX 0.32.5，mlx-vlm 0.8.2）。每个分块保存原始精度的完整词表 logits、SHA-256 和 NLL，可断点继续。
 
 ```sh
 python docs/wikitext2/eval.py hybrid --model ./weights --run run

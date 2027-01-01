@@ -1,12 +1,15 @@
-# Mac Inference Recipes
+# Mac Inference Lab by anionex
 
-Apple Silicon 本地推理配方与实测。每个模型都有独立的安装说明、启动脚本和测试数据。
+[![X (Twitter)](https://img.shields.io/badge/-@anion__ex-000000?style=flat-square&logo=x&logoColor=white)](https://x.com/anion_ex)
+![macOS · Apple Silicon](https://img.shields.io/badge/macOS-Apple_Silicon-343A46?style=flat-square&logo=apple&logoColor=white)
+[![Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-087F68?style=flat-square)](LICENSE)
+[![GitHub Stars](https://img.shields.io/github/stars/Anionex/mac-inference-lab?style=flat-square&logo=github&label=Stars&color=B45309)](https://github.com/Anionex/mac-inference-lab/stargazers)
 
-| 模型与部署 | 推理方案 | M5 Pro · 48 GB 实测 | 数据与复现 |
-| --- | --- | --- | --- |
-| [Qwen4-35B-A3B](models/qwen4-35b-a3b/) | Hybrid Q4 MLX · Splash 1.8.2 · IncoAI DFlash2 | 单路 Decode 112.5 tok/s | [推测解码与量化对照](models/qwen4-35b-a3b/benchmarks/) |
-| [MiniCPM-o 5.5](models/minicpm-o-5.5/) | 官方 Q4_K_M · llama.cpp-omni · Metal | 纯文本 Decode 74.44 tok/s，开启工具调用后双工提交延迟 P95 为 759 ms | [多模态与工具调用实测](models/minicpm-o-5.5/benchmarks/) |
+**Apple Silicon 上的大模型推理优化与实测**。这是 [anionex](https://github.com/Anionex) 个人维护的非官方项目。在这里可以找到我改过的引擎、量化方案和部署脚本，也可以用原始数据复核每次改动对速度、内存、精度和模型行为的影响。
 
-点击模型名查看安装步骤，在对应的模型目录内运行命令。两组测试的输入长度和生成方式不同，具体条件见各自的实测说明。
+| 模型 | 优化方向 | 复现 |
+| --- | --- | --- |
+| [Qwen4-35B-A3B](models/qwen4-35b-a3b/) | 混合精度、推测解码、NVFP4 KV 缓存、Engram 按需加载 | [部署](models/qwen4-35b-a3b/README.md#下载权重与-dflash2-草稿) · [实测数据](models/qwen4-35b-a3b/benchmarks/) |
+| [MiniCPM-o 5.5](models/minicpm-o-5.5/) | Metal 全双工推理、MoE 权重映射、原生工具调用 | [部署](models/minicpm-o-5.5/README.md#安装) · [实测数据](models/minicpm-o-5.5/benchmarks/) |
 
 自有代码采用 [Apache-2.0](LICENSE)。模型权重、引擎及其他第三方组件的许可见各模型目录。

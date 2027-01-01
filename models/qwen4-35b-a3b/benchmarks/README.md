@@ -1,6 +1,6 @@
-# Qwen4-35B-A3B 实验索引
+# Qwen4-35B-A3B · anionex 的 Mac 实测与复现
 
-[配方与复现命令](../README.md) · [实验设计和分析](../docs/index.md)
+[推理优化与部署](../README.md) · [实验设计和分析](../docs/index.md)
 
 在 48 GiB M5 Pro 上，两次实验分别改变引擎版本和草稿模型。每次实验都用自己的对照组。吞吐按累计 token 数除以累计耗时计算。
 

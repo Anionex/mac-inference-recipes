@@ -1,15 +1,15 @@
-# Qwen4-35B-A3B 在 Mac 上 anionex 的推理配方与实测
+# Qwen4-35B-A3B · anionex 的 Mac 推理优化与实测
 
-[全部配方](../../README.md) · [实测索引](benchmarks/)
+[![X (Twitter)](https://img.shields.io/badge/-@anion__ex-000000?style=flat-square&logo=x&logoColor=white)](https://x.com/anion_ex)
+[![MLX · Splash 1.8.2](https://img.shields.io/badge/MLX-Splash_1.8.2-2563EB?style=flat-square)](#构建-splash-引擎)
+[![Hugging Face · Hybrid Q4](https://img.shields.io/badge/Weights-Hybrid_Q4-B45309?style=flat-square&logo=huggingface)](https://huggingface.co/anionex/Qwen4-35B-A3B-Hybrid-Q4-MLX)
+[![单路 Decode 112.5 tok/s](https://img.shields.io/badge/Decode-112.5_tok%2Fs-087F68?style=flat-square)](#dflash2-草稿测速)
 
-先进入模型目录。下文的命令和相对路径均以 `models/qwen4-35b-a3b/` 为起点。
+[anionex](https://github.com/Anionex) 个人维护的非官方项目 · [Mac Inference Lab](../../README.md) · [实测索引](benchmarks/) · [本地部署](#下载权重与-dflash2-草稿)
 
-```sh
-git clone https://github.com/Anionex/mac-inference-recipes.git
-cd mac-inference-recipes/models/qwen4-35b-a3b
-```
+在 48 GB M5 Pro 上，我分别测试了引擎版本、草稿模型和 KV 缓存对推理的影响。固定 Splash 1.8.2，更换 DFlash2 草稿后，单路解码从 **102.4 提高到 112.5 tok/s**，合计请求耗时缩短 **1.1%**。下文给出各输入长度的结果，并单独列出早期自定义引擎的 [1M 上下文实测](evaluations/1m-context.md)。
 
-在 Apple 芯片 Mac 上运行 Qwen4-35B-A3B，支持文本和图片。正式发布的混合精度权重可从 [ModelScope](https://modelscope.cn/models/Anionex/Qwen4-35B-A3B-Hybrid-Q4-MLX) 或 [Hugging Face](https://huggingface.co/anionex/Qwen4-35B-A3B-Hybrid-Q4-MLX) 下载，配套草稿使用 [IncoAI DFlash2](https://huggingface.co/incoai/Qwen4-35B-A3B-DFlash2/tree/c5a9152602aa9af9165e518f1df3aa09688217fe)。[下载与安装](#下载权重与-dflash2-草稿)
+支持文本和图片的混合精度权重可从 [ModelScope](https://modelscope.cn/models/Anionex/Qwen4-35B-A3B-Hybrid-Q4-MLX) 或 [Hugging Face](https://huggingface.co/anionex/Qwen4-35B-A3B-Hybrid-Q4-MLX) 下载，配套草稿使用 [IncoAI DFlash2](https://huggingface.co/incoai/Qwen4-35B-A3B-DFlash2/tree/c5a9152602aa9af9165e518f1df3aa09688217fe)。[下载与安装](#下载权重与-dflash2-草稿)
 
 默认使用 [IncoAI Splash 1.8.2](https://github.com/incoai/splash/releases/tag/1.8.2) 和 INT8 KV。启动脚本可以加载本地 Hybrid MLX 权重，也可以加载 Unsloth GGUF 及其 OpenUncensored 副本。
 
@@ -82,6 +82,13 @@ Qwen4-35B-A3B 的 RadixArk 草稿模型训练时读取下一层 mixer 的输入�
 修正版 15 次正式计时的最高值为 97.6 tok/s。32K 两版都触发了重测，计入全部六次后，decode 中位数为 69.3 → 80.7 tok/s。两版分时测量，测修正版期间另有 CPU 分片量化任务。[逐轮数据（含预热与重测）](evaluations/qwen4-draft-input.csv)
 
 ## 下载权重与 DFlash2 草稿
+
+先进入模型目录。下文的命令和相对路径均以 `models/qwen4-35b-a3b/` 为起点。
+
+```sh
+git clone https://github.com/Anionex/mac-inference-lab.git
+cd mac-inference-lab/models/qwen4-35b-a3b
+```
 
 默认参数为 DFlash2、专家常驻、2 GiB Engram 缓存、128K 上下文和 INT8 KV。可切换到 [Engram 全表常驻](#engram-全表常驻)，用更多统一内存减少按需读取，也可切换到 [NVFP4 KV 缓存](#nvfp4-kv-缓存) 节省 KV 内存。下文的 Pi 日常配置使用 `xhigh`，加载视觉权重时支持文字和图片。
 

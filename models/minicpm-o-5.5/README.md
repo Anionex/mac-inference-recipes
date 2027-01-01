@@ -1,8 +1,15 @@
-# MiniCPM-o 5.5 在 Apple Silicon 上的全双工推理
+# MiniCPM-o 5.5 · anionex 的 Mac 全双工推理优化与实测
 
-[全部配方](../../README.md) · [实测与复测](benchmarks/) · [引擎和 WebUI](docs/) · [混合精度实验](quantization/)
+[![X (Twitter)](https://img.shields.io/badge/-@anion__ex-000000?style=flat-square&logo=x&logoColor=white)](https://x.com/anion_ex)
+[![Metal · llama.cpp-omni](https://img.shields.io/badge/Metal-llama.cpp--omni-2563EB?style=flat-square)](docs/)
+[![Hugging Face · Q4_K_M](https://img.shields.io/badge/Weights-Q4__K__M-B45309?style=flat-square&logo=huggingface)](https://huggingface.co/openbmb/MiniCPM-o-5_5-gguf/tree/2810853ee0c17509c3d4f8d58de1b2d7e77bbea9)
+[![开启工具调用时的整帧提交延迟 P95 为 759 ms](https://img.shields.io/badge/FC_commit_P95-759_ms-087F68?style=flat-square)](benchmarks/)
 
-用 OpenBMB 的 Q4_K_M 权重和 llama.cpp-omni Metal 后端，在 Mac 上运行语音通话、摄像头、屏幕共享、主动提醒和原生工具调用。单轮模式可测文本、图片和思考。安装后推理走本机回环地址，一次只开一个会话。
+[anionex](https://github.com/Anionex) 个人维护的非官方项目 · [Mac Inference Lab](../../README.md) · [本地部署](#安装) · [实测与复测](benchmarks/) · [引擎和 WebUI](docs/) · [混合精度实验](quantization/)
+
+我在 llama.cpp-omni 的 Metal 后端复用已映射的 MoE 权重，避免为专家再分配一份大缓冲区，并修改了工具调用的帧索引、打断边界和计时逻辑。开启工具调用后，9 场全双工会话共 173 个一秒输入单元，整帧提交延迟 P95 为 **759 ms**，最长 **956 ms**。[引擎补丁](patches/baseline-full.patch) · [工具开关对照](benchmarks/)
+
+默认使用 OpenBMB 的 Q4_K_M 权重，支持语音通话、摄像头、屏幕共享、主动提醒和原生工具调用。单轮模式可测文本、图片和思考。安装后推理走本机回环地址，一次只开一个会话。
 
 ## 实测速览
 
@@ -24,8 +31,8 @@ RSS 是本轮进程采样值，系统和其他应用还需要内存。[查看逐
 使用原生 arm64 终端。需要 Xcode Command Line Tools、Git、uv、CMake、Ninja、Node.js 24 或更高版本、npm 和 curl。首次安装需联网。10 个模型文件约 24.66 GB，另需为源码、构建目录和系统交换空间留余量。
 
 ```sh
-git clone https://github.com/Anionex/mac-inference-recipes.git
-cd mac-inference-recipes/models/minicpm-o-5.5
+git clone https://github.com/Anionex/mac-inference-lab.git
+cd mac-inference-lab/models/minicpm-o-5.5
 ./install.sh
 ./start.sh
 ```

@@ -1,6 +1,6 @@
 # 为什么保留官方 Q4_K_M
 
-[回到配方](../README.md) · [10 个 GGUF 文件](../models/weights.json) · [2,620 个张量](layers.csv) · [逐张量精度](precision.csv)
+[推理优化与部署](../README.md) · [10 个 GGUF 文件](../models/weights.json) · [2,620 个张量](layers.csv) · [逐张量精度](precision.csv)
 
 默认采用 [OpenBMB Apple Silicon 示例](https://github.com/OpenBMB/llama.cpp-omni/blob/7908efa44f05ed5c2619e0386f8d86e3f8bfccb4/docs/SKILL.md) 的 Q4_K_M。主干 733 个张量中，371 个为 Q4_K、61 个为 Q6_K、301 个为 F32。路由和归一化保留 F32，输出头为 Q6_K。视觉、音频、语音和投影器混用 F16 与 F32，token2wav 组件保留 F32。
 
