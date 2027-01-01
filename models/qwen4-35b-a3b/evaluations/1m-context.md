@@ -4,7 +4,7 @@
 
 ## 启动配置
 
-当前启动入口需要先按 [README](../README.md#nvfp4-kv-缓存) 构建 NVFP4 版本并准备权重，再在仓库根目录运行：
+当前启动入口需要先按 [README](../README.md#nvfp4-kv-缓存) 构建 NVFP4 版本并准备权重，然后在模型目录 `models/qwen4-35b-a3b/` 运行以下命令。
 
 ```sh
 SPLASH_CONTEXT=1048576 QWEN4_KV_FORMAT=nvfp4 QWEN4_ENGRAM_RESIDENT=0 ./serve_splash.sh ./draft

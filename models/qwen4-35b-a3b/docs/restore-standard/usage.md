@@ -1,6 +1,6 @@
 # 恢复普通版 Hybrid Q4 MLX
 
-在配方仓库根目录执行以下命令，需要 Python 3.11 或更新版本，无需加载模型。
+在模型目录 `models/qwen4-35b-a3b/` 执行以下命令，需要 Python 3.11 或更新版本，无需加载模型。
 
 ```sh
 python3 docs/restore-standard/restore.py
@@ -8,13 +8,13 @@ python3 docs/restore-standard/restore.py
 
 脚本先检查本地目录，核对正式发布版的 11 个权重分片、分词器、索引和模型配置。找到完整普通版时，直接输出其绝对路径，不复制文件，也不联网。需要扫描全部分片，因此即使零下载，校验也需要时间。
 
-只剩编辑版时，脚本逐文件比对发布清单里的 SHA-256。同名且大小相同的文件也要校验。与普通版相同的分片从本地复用，只有找不到正确本地副本的文件才从固定版本的 ModelScope 下载；该镜像失败时尝试 Hugging Face。两个来源的文件都按同一清单校验。默认输出为仓库根目录的 `weights-restored/`。
+只剩编辑版时，脚本逐文件比对发布清单里的 SHA-256。同名且大小相同的文件也要校验。与普通版相同的分片从本地复用，只有找不到正确本地副本的文件才从固定版本的 ModelScope 下载；该镜像失败时尝试 Hugging Face。两个来源的文件都按同一清单校验。默认输出为模型目录下的 `weights-restored/`。
 
 在本项目的 OpenUncensored 编辑副本上实测，11 个分片中有 8 个与普通版相同，只有 3 个需要替换，合计 **14.93 GiB**。这是对该副本的本地校验结果。其他副本以各自的预检清单为准，下载单位是整个分片。
 
 ## 指定已有权重
 
-默认查找仓库根目录的 `weights/`、`weights-openuncensored/`、`weights-restored/`，本机已安装服务的权重目录，以及环境变量 `QWEN4_MODEL` 指向的目录。自定义路径可用 `--original` 或 `--source`。已有多份不完整的模型时可重复传入 `--source`。
+默认查找模型目录下的 `weights/`、`weights-openuncensored/`、`weights-restored/`，本机已安装服务的权重目录，以及环境变量 `QWEN4_MODEL` 指向的目录。自定义路径可用 `--original` 或 `--source`。已有多份不完整的模型时可重复传入 `--source`。
 
 ```sh
 # 预检。只显示需要下载的文件、字节数，不写入或下载。

@@ -6,7 +6,7 @@ Mac 只运行已发布的普通版 Hybrid Q4。BF16 在独立的 Linux CUDA 机�
 
 ## 1. 固定输入
 
-在配方仓库根目录执行。准备输入用 Python 3.12、NumPy 2.5.5、PyArrow 26.0.1、tokenizers 0.23.3 和 tiktoken。以下命令假设模型已在 `./weights`。
+在模型目录 `models/qwen4-35b-a3b/` 执行。准备输入用 Python 3.12、NumPy 2.5.5、PyArrow 26.0.1、tokenizers 0.23.3 和 tiktoken。以下命令假设模型已在 `./weights`。
 
 ```sh
 mkdir -p run

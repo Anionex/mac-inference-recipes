@@ -2,7 +2,7 @@
 
 [全部配方](../../README.md) · [实测索引](benchmarks/)
 
-新安装先进入本模型目录，以下命令均以该目录为起点。原来在仓库根目录安装的用户继续在根目录操作即可，已有权重和缓存无需移动。
+先进入模型目录。下文的命令和相对路径均以 `models/qwen4-35b-a3b/` 为起点。
 
 ```sh
 git clone https://github.com/Anionex/mac-inference-recipes.git

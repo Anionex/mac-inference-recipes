@@ -1,3 +1,4 @@
 patches/*.patch -text -whitespace
 *.csv -text -whitespace
 *.woff2 binary
+**/NotoSansSC-OFL.txt -whitespace

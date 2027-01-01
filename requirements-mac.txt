@@ -1,3 +1,0 @@
--r requirements.txt
-mlx==0.32.5
-mlx-vlm==0.8.2

@@ -12,7 +12,7 @@
 
 原实验只读取固定发布版本中 78 个 BF16 张量的有效载荷（14,449,377,280 字节），分为 884 块写入独立模型。每块均校验写回的 weight、scales 和 biases。按每块第一个矩阵抽一行，汇总误差平方和、除以参考值平方和后开平方。编辑范围以外的 31,655,295,529 字节经逐字节核对一致，覆盖全部 3,026 个未编辑数组。直量版的同条件拒答、能力和 decode 测试尚未完成；主 README 的 50 题结果属于常用版。[分块哈希与抽样误差](direct-blocks.jsonl.gz) · [副本核对记录](direct-unchanged.json)
 
-使用主 README 的 Mac Python 环境、原版合并权重及已校验的编辑文件。在仓库根目录运行。省略 `--output` 时，仅抽取四种投影各一个分块，验证 BF16 及量化结果 SHA-256。指定新目录时，按记录里的精确字节范围重建完整副本并核对每个分块。原始实验使用 MLX 0.32.5 的 CPU 量化路径。
+使用主 README 的 Mac Python 环境、原版合并权重及已校验的编辑文件。在模型目录 `models/qwen4-35b-a3b/` 运行。省略 `--output` 时，仅抽取四种投影各一个分块，验证 BF16 及量化结果 SHA-256。指定新目录时，按记录里的精确字节范围重建完整副本并核对每个分块。原始实验使用 MLX 0.32.5 的 CPU 量化路径。
 
 ```sh
 python evaluations/quantization/bf16_direct.py --model ./weights --edit cache/openuncensored/edit.safetensors
@@ -34,7 +34,7 @@ python evaluations/quantization/bf16_direct.py --model ./weights --edit cache/op
 
 Q8_0 内核忽略 imatrix。单独取第 67 号专家，使用官方 imatrix 时，Q5_K 和 Q4_K 分别完整匹配 3,132 和 487 个块（各 4,096 块）；去掉 imatrix 后均为零。此对照记录给定构建下的字节一致性。[哈希与计数](results.json) · [imatrix 对照](diagnostic-default.json) · [关闭浮点收缩的对照](diagnostic-no-contract.json)
 
-在安装了 CMake、Ninja、NumPy 和 requests 的 Mac 上，从仓库根目录运行下列命令。模型数据以 HTTP Range 读取，分块缓存在本目录的 `range-cache/`。对照只用 CPU。
+在安装了 CMake、Ninja、NumPy 和 requests 的 Mac 上，从模型目录 `models/qwen4-35b-a3b/` 运行下列命令。模型数据以 HTTP Range 读取，分块缓存在本目录的 `range-cache/`。对照只用 CPU。
 
 ```sh
 src=$(mktemp -d)
